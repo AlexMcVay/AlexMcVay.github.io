@@ -1,62 +1,36 @@
-//CARDS
-
+//EGGS
 
 const filterButtons = document.querySelectorAll(".filter-buttons button");
 const cards = document.querySelectorAll(".card");
 
-filterButtons.forEach(button => {
-  button.addEventListener("click", e => {
-    filterCards(e.currentTarget);
-  });
-});
+filterButtons.forEach(button => button.addEventListener("click", () => filterCards(button)));
 
 function filterCards(button) {
   const tag = button.dataset.tag.toLowerCase();
+  let shown = 0;
 
   filterButtons.forEach(btn => {
     btn.classList.toggle("active", btn === button);
     btn.setAttribute("aria-pressed", btn === button);
   });
-
-  // Tags are written in mixed case, so compare them in lower case
   cards.forEach(card => {
-    const cardTags = card.dataset.tags.toLowerCase().trim().split(/\s+/);
-    card.classList.toggle("hidden", tag !== "all" && !cardTags.includes(tag));
+    const match = tag === "all" || card.dataset.tags.split(" ").includes(tag);
+    card.classList.toggle("hidden", !match);
+    if (match) shown++;
   });
+  document.getElementById("count").textContent = shown === 1 ? "1 project" : `${shown} projects`;
 }
+filterCards(filterButtons[0]);
 
-const allButton = document.querySelector('.filter-buttons [data-tag="all"]');
-if (allButton) filterCards(allButton);
-
-
-//POPUPS
-
-const popup = document.getElementById("popup");
-
-function showPopup(message, buttonText, shake) {
-  popup.querySelector("p").textContent = message;
-  popup.querySelector("button").textContent = buttonText;
-  popup.showModal();
-  if (shake) shakeIt(popup);
-}
-
-// Clicking outside the popup closes it
-popup.addEventListener("click", e => {
-  if (e.target !== popup) return;
-  const box = popup.getBoundingClientRect();
-  const inside = e.clientX >= box.left && e.clientX <= box.right && e.clientY >= box.top && e.clientY <= box.bottom;
-  if (!inside) popup.close();
+cards.forEach(card => {
+  const egg = card.querySelector(".egg");
+  egg.addEventListener("click", () => egg.setAttribute("aria-expanded", card.classList.toggle("open")));
 });
-
-function shakeIt(el) {
-  el.classList.remove("shake");
-  void el.offsetWidth; // restart the animation
-  el.classList.add("shake");
-}
 
 document.getElementById("portfolio-card").addEventListener("click", e => {
   e.preventDefault();
-  showPopup("Psst… You're already here! This is the portfolio.", "Oh right, carry on");
+  e.target.previousElementSibling.textContent = "Psst… You're already here! This is the portfolio.";
+  e.target.textContent = "Oh right, carry on";
 });
 
 
@@ -92,49 +66,16 @@ function fetchReply() {
     .catch(() => ["Nope.", "OK"]);
 }
 
-document.querySelectorAll(".goal:not(.done) input").forEach(box => {
-  box.addEventListener("click", async e => {
+document.querySelectorAll(".goal:not(.done)").forEach(goal => {
+  goal.querySelector("input").addEventListener("click", async e => {
     e.preventDefault(); // only Alex gets to check these off
-    shakeIt(box.closest("label"));
-    const reply = await nextReply;
-    if (popup.open) return;
-    nextReply = fetchReply();
-    showPopup(...reply, true);
+    goal.classList.remove("shake");
+    void goal.offsetWidth; // restart the animation
+    goal.classList.add("shake");
+    const waiting = nextReply;
+    nextReply = waiting.then(fetchReply);
+    const [reply] = await waiting;
+    document.querySelectorAll(".reply").forEach(p => { p.textContent = ""; });
+    goal.querySelector(".reply").textContent = reply;
   });
 });
-
-
-//TRAILS
-
-// Draws a dotted path through a list of stops, and redraws it when they move
-function drawTrail(list, stopSelector, along) {
-  const svg = document.createElementNS("http://www.w3.org/2000/svg", "svg");
-  const path = document.createElementNS("http://www.w3.org/2000/svg", "path");
-  svg.setAttribute("class", "route");
-  svg.setAttribute("aria-hidden", "true");
-  svg.append(path);
-  list.parentNode.insertBefore(svg, list);
-
-  function draw() {
-    const base = svg.getBoundingClientRect();
-    const points = [...list.querySelectorAll(stopSelector)].map(stop => {
-      const box = stop.getBoundingClientRect();
-      return [box.left + box.width / 2 - base.left, (along === "foot" ? box.bottom : box.top + box.height / 2) - base.top];
-    });
-    path.setAttribute("d", points.map(([x, y], i) => {
-      if (i === 0) return `M${x} ${y}`;
-      const [px, py] = points[i - 1];
-      const bend = (y - py) / 2;
-      return along === "foot"
-        ? `C${px} ${py + bend} ${x} ${y - bend} ${x} ${y}`
-        : `Q${(px + x) / 2 + bend * 0.35} ${(py + y) / 2 - (x - px) * 0.12} ${x} ${y}`;
-    }).join(" "));
-  }
-  new ResizeObserver(draw).observe(list);
-  document.fonts?.ready.then(draw);
-  list.addEventListener("toggle", draw, true);
-  draw();
-}
-
-drawTrail(document.querySelector(".trail"), ".marker", "foot");
-drawTrail(document.querySelector(".map ol"), ".goal", "middle");
