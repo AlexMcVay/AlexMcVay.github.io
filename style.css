@@ -1,13 +1,13 @@
 :root {
   color-scheme: light dark;
-  --primary-color: #0069b0;
-  --primary-dark: #00528a;
-  --accent-color: #4FC3F7;
-  --background-color: light-dark(#F0F4F8, #0f1720);
-  --surface-color: light-dark(#ffffff, #18232f);
-  --text-color: light-dark(#38424c, #dbe4ec);
-  --heading-color: light-dark(#0069b0, #7cccf7);
-  --border-color: light-dark(#c9d8e4, #33475a);
+  --primary-color: #1f6b43;
+  --primary-dark: #154d30;
+  --accent-color: #5cc98c;
+  --background-color: light-dark(#eff5f0, #0e1611);
+  --surface-color: light-dark(#ffffff, #17231b);
+  --text-color: light-dark(#35413a, #dce8df);
+  --heading-color: light-dark(#1f6b43, #83dba8);
+  --border-color: light-dark(#c5d9cb, #33503f);
 }
 
 /* General Styles */
@@ -240,6 +240,12 @@ h2 {
 
 .timeline ul li {
   margin-bottom: 8px;
+}
+
+.timeline .skills {
+  list-style: none;
+  margin: 14px 0 0 -18px;
+  font-weight: bold;
 }
 
 @media (max-width: 600px) {
