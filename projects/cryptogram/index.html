@@ -35,6 +35,7 @@
     }
 
     #quote-area {
+      --box: min(34px, (100vw - 32px) / var(--longest, 1) - 4px); /* shrinks so the longest word fits a phone */
       display: flex;
       flex-wrap: wrap;
       gap: 18px 24px;
@@ -53,12 +54,14 @@
       display: flex;
       flex-direction: column;
       align-items: center;
-      width: 34px;
+      width: var(--box);
       cursor: pointer;
     }
 
     .guess-box {
-      width: 34px;
+      width: 100%;
+      padding: 0;
+      border-radius: 0;
       height: 36px;
       border: none;
       border-bottom: 2px solid #8a7a6a;
@@ -86,12 +89,26 @@
     }
 
     .guess-box.wrong {
-      color: #8a2a2a;
+      color: #a3170f;
+      background: #fbdcd8;
+      border-bottom: 3px solid #a3170f;
+      animation: shake 0.4s;
     }
 
+    .guess-box::selection { background: transparent; color: inherit; }
+
+    .guess-box.focused-group:not(.wrong) { background: #e6dcc8; }
+
+    @keyframes shake {
+      20%, 60% { transform: translateX(-4px); }
+      40%, 80% { transform: translateX(4px); }
+    }
+
+    @media (prefers-reduced-motion: reduce) { .guess-box.wrong { animation: none; } }
+
     .cipher-num {
-      font-size: 0.62rem;
-      color: #9a8a7a;
+      font-size: 0.8rem;
+      color: #6a5a4a;
       margin-top: 2px;
       letter-spacing: 0;
       user-select: none;
@@ -116,6 +133,9 @@
       min-height: 1.4em;
       text-align: center;
     }
+
+    #status.wrong { color: #a3170f; font-weight: bold; }
+    #status.correct { color: #2a6a2a; }
 
     #win-msg {
       display: none;
@@ -145,12 +165,6 @@
 
     button#next-btn:hover { background: #5a4a2a; }
 
-    #progress {
-      font-size: 0.8rem;
-      color: #9a8a7a;
-      margin-top: 16px;
-    }
-
     a.back-link {
       position: fixed;
       top: 14px;
@@ -171,45 +185,20 @@
   <div id="attribution"></div>
   <div id="win-msg">You solved it! 🎉</div>
   <div id="quote-area"></div>
-  <div id="status"></div>
+  <div id="status" aria-live="polite"></div>
   <button id="next-btn" onclick="nextQuote()">Next Quote →</button>
-  <div id="progress"></div>
 
+  <script src="quotes.js?v=1"></script>
   <script>
-    const QUOTES = [
-      { text: "Be the change you wish to see in the world", author: "Mahatma Gandhi" },
-      { text: "The only way to do great work is to love what you do", author: "Steve Jobs" },
-      { text: "In the middle of every difficulty lies opportunity", author: "Albert Einstein" },
-      { text: "It does not matter how slowly you go as long as you do not stop", author: "Confucius" },
-      { text: "Life is what happens when you are busy making other plans", author: "John Lennon" },
-      { text: "The future belongs to those who believe in the beauty of their dreams", author: "Eleanor Roosevelt" },
-      { text: "It always seems impossible until it is done", author: "Nelson Mandela" },
-      { text: "You miss one hundred percent of the shots you do not take", author: "Wayne Gretzky" },
-      { text: "Whether you think you can or think you cannot you are right", author: "Henry Ford" },
-      { text: "Two roads diverged in a wood and I took the one less traveled by", author: "Robert Frost" },
-      { text: "Ask not what your country can do for you ask what you can do for your country", author: "John F. Kennedy" },
-      { text: "That which does not kill us makes us stronger", author: "Friedrich Nietzsche" },
-      { text: "To be yourself in a world that is constantly trying to make you something else is the greatest accomplishment", author: "Ralph Waldo Emerson" },
-      { text: "Do or do not there is no try", author: "Yoda" },
-      { text: "With great power comes great responsibility", author: "Stan Lee" },
-      { text: "I have not failed I have just found ten thousand ways that will not work", author: "Thomas Edison" },
-      { text: "The greatest glory in living lies not in never falling but in rising every time we fall", author: "Nelson Mandela" },
-      { text: "Spread love everywhere you go let no one ever come to you without leaving happier", author: "Mother Teresa" },
-      { text: "When you reach the end of your rope tie a knot in it and hang on", author: "Franklin D. Roosevelt" },
-      { text: "Always remember that you are absolutely unique just like everyone else", author: "Margaret Mead" },
-    ];
-
     const ALPHA = 'ABCDEFGHIJKLMNOPQRSTUVWXYZ';
+    const $ = id => document.getElementById(id);
 
-    let quoteIndex = 0;
-    let cipher = {};       // plainLetter -> cipherLetter
-    let decipher = {};     // cipherLetter -> plainLetter
-    let guesses = {};      // cipherLetter -> guessedLetter
+    let quote;
+    let cells = [];      // one per letter: { input, number, plain }
     let solved = false;
-    let allCells = [];     // flat list of {input, cipherChar, plainChar}
 
-    function shuffle(arr) {
-      const a = [...arr];
+    function shuffle(items) {
+      const a = [...items];
       for (let i = a.length - 1; i > 0; i--) {
         const j = Math.floor(Math.random() * (i + 1));
         [a[i], a[j]] = [a[j], a[i]];
@@ -217,190 +206,142 @@
       return a;
     }
 
-    function buildCipher() {
-      const shuffled = shuffle([...ALPHA]);
-      cipher = {};
-      decipher = {};
-      for (let i = 0; i < 26; i++) {
-        // ensure no letter maps to itself
-        if (shuffled[i] === ALPHA[i]) {
-          const swapIdx = (i + 1) % 26;
-          [shuffled[i], shuffled[swapIdx]] = [shuffled[swapIdx], shuffled[i]];
-        }
-        cipher[ALPHA[i]] = shuffled[i];
-        decipher[shuffled[i]] = ALPHA[i];
-      }
-    }
-
-    function encode(plainChar) {
-      const u = plainChar.toUpperCase();
-      return ALPHA.includes(u) ? cipher[u] : u;
-    }
-
-    function cipherNum(cipherChar) {
-      return ALPHA.indexOf(cipherChar) + 1;
-    }
-
-    function loadQuote() {
-      solved = false;
-      guesses = {};
-      allCells = [];
-      document.getElementById('win-msg').style.display = 'none';
-      document.getElementById('next-btn').style.display = 'none';
-      document.getElementById('status').textContent = '';
-
-      const { text, author } = QUOTES[quoteIndex];
-      document.getElementById('attribution').textContent = '— ' + author;
-      document.getElementById('progress').textContent =
-        'Quote ' + (quoteIndex + 1) + ' of ' + QUOTES.length;
-
-      buildCipher();
-
-      const area = document.getElementById('quote-area');
-      area.innerHTML = '';
-
-      // Split preserving punctuation at end of words
-      const words = text.split(' ');
-      words.forEach(word => {
-        // Separate trailing punctuation
-        const match = word.match(/^([A-Za-z]*)([^A-Za-z]*)$/);
-        const letters = match ? match[1] : word;
-        const punct = match ? match[2] : '';
-
-        const wordDiv = document.createElement('div');
-        wordDiv.className = 'word';
-
-        letters.split('').forEach(ch => {
-          const plain = ch.toUpperCase();
-          const ciph = encode(plain);
-          const num = cipherNum(ciph);
-
-          const cell = document.createElement('div');
-          cell.className = 'cell';
-
-          const input = document.createElement('input');
-          input.type = 'text';
-          input.maxLength = 1;
-          input.className = 'guess-box';
-          input.dataset.cipher = ciph;
-          input.dataset.plain = plain;
-          input.autocomplete = 'off';
-          input.autocorrect = 'off';
-          input.spellcheck = false;
-
-          // Fill in any existing correct guess for this cipher letter
-          if (guesses[ciph]) {
-            input.value = guesses[ciph];
-            if (guesses[ciph] === plain) input.classList.add('correct');
-          }
-
-          input.addEventListener('focus', () => selectCipher(ciph));
-          input.addEventListener('keydown', e => handleKey(e, input));
-          input.addEventListener('input', e => handleInput(e, input));
-
-          const numSpan = document.createElement('span');
-          numSpan.className = 'cipher-num';
-          numSpan.textContent = num;
-
-          cell.appendChild(input);
-          cell.appendChild(numSpan);
-          wordDiv.appendChild(cell);
-
-          allCells.push({ input, cipherChar: ciph, plainChar: plain });
-        });
-
-        if (punct) {
-          const p = document.createElement('div');
-          p.className = 'punctuation';
-          p.textContent = punct;
-          wordDiv.appendChild(p);
-        }
-
-        area.appendChild(wordDiv);
-      });
-    }
-
-    function selectCipher(ciph) {
-      // Highlight all cells with same cipher letter
-      allCells.forEach(c => {
-        c.input.classList.toggle('focused-group', c.cipherChar === ciph);
-      });
-    }
-
-    function handleKey(e, input) {
-      const ciph = input.dataset.cipher;
-      if (e.key === 'Backspace' || e.key === 'Delete') {
-        e.preventDefault();
-        if (guesses[ciph]) {
-          delete guesses[ciph];
-          updateAllWithCipher(ciph, '');
-        } else {
-          // Move backward
-          moveFocus(input, -1);
-        }
-        return;
-      }
-      if (e.key === 'ArrowRight') { e.preventDefault(); moveFocus(input, 1); return; }
-      if (e.key === 'ArrowLeft') { e.preventDefault(); moveFocus(input, -1); return; }
-    }
-
-    function handleInput(e, input) {
-      const val = input.value.replace(/[^A-Za-z]/g, '').toUpperCase().slice(-1);
-      input.value = '';
-      if (!val) return;
-
-      const ciph = input.dataset.cipher;
-      guesses[ciph] = val;
-      updateAllWithCipher(ciph, val);
-      checkWin();
-
-      // Auto-advance to next blank
-      moveFocus(input, 1);
-    }
-
-    function updateAllWithCipher(ciph, val) {
-      allCells.forEach(c => {
-        if (c.cipherChar === ciph) {
-          c.input.value = val;
-          c.input.classList.remove('correct', 'wrong');
-          if (val) {
-            if (val === c.plainChar) c.input.classList.add('correct');
-            else c.input.classList.add('wrong');
-          }
-        }
-      });
-    }
-
-    function moveFocus(currentInput, dir) {
-      const idx = allCells.findIndex(c => c.input === currentInput);
-      let next = idx + dir;
-      while (next >= 0 && next < allCells.length) {
-        const nc = allCells[next];
-        // Skip already-correct cells when advancing forward
-        if (dir > 0 && !nc.input.classList.contains('correct')) { nc.input.focus(); return; }
-        if (dir < 0) { nc.input.focus(); return; }
-        next += dir;
-      }
-    }
-
-    function checkWin() {
-      const allCorrect = allCells.every(c => c.input.classList.contains('correct'));
-      if (allCorrect && !solved) {
-        solved = true;
-        window.support?.milestone({ title: "You cracked it!", text: "These puzzles are free. If you enjoyed them, you can leave a tip. It goes to me, Alex, and helps me keep building.", after: 2 });
-        document.getElementById('win-msg').style.display = 'block';
-        document.getElementById('next-btn').style.display = 'inline-block';
-      }
+    // Deals from a shuffled deck, so nothing repeats until every quote has come up
+    function drawQuote() {
+      let deck = [];
+      try { deck = JSON.parse(localStorage.getItem('cryptogram-deck')) || []; } catch { /* storage is blocked */ }
+      deck = deck.filter(i => i < QUOTES.length);
+      if (!deck.length) deck = shuffle(QUOTES.keys());
+      const next = QUOTES[deck.pop()];
+      try { localStorage.setItem('cryptogram-deck', JSON.stringify(deck)); } catch { /* storage is blocked */ }
+      return next;
     }
 
     function nextQuote() {
-      quoteIndex = (quoteIndex + 1) % QUOTES.length;
-      loadQuote();
+      quote = drawQuote();
+      cells = [];
+      solved = false;
+      $('win-msg').style.display = 'none';
+      $('next-btn').style.display = 'none';
+      say('');
+      $('attribution').textContent = '— ' + quote.author;
+
+      const numbers = shuffle(ALPHA);
+      const words = quote.text.toUpperCase().split(' ');
+      const area = $('quote-area');
+      area.replaceChildren();
+      area.style.setProperty('--longest', Math.max(...words.map(word => word.length)));
+
+      words.forEach(word => {
+        const wordDiv = document.createElement('div');
+        wordDiv.className = 'word';
+        [...word].forEach(ch => {
+          if (!ALPHA.includes(ch)) {
+            const mark = document.createElement('div');
+            mark.className = 'punctuation';
+            mark.textContent = ch;
+            wordDiv.append(mark);
+            return;
+          }
+          wordDiv.append(makeCell(ch, numbers.indexOf(ch) + 1));
+        });
+        area.append(wordDiv);
+      });
     }
 
-    // Randomize starting quote
-    quoteIndex = Math.floor(Math.random() * QUOTES.length);
-    loadQuote();
+    function makeCell(plain, number) {
+      const cell = document.createElement('div');
+      cell.className = 'cell';
+      const input = document.createElement('input');
+      input.type = 'text';
+      input.className = 'guess-box';
+      input.autocomplete = 'off';
+      input.spellcheck = false;
+      input.setAttribute('autocapitalize', 'characters');
+      input.setAttribute('aria-label', 'Letter for number ' + number);
+      const label = document.createElement('span');
+      label.className = 'cipher-num';
+      label.textContent = number;
+      cell.append(input, label);
+
+      const entry = { input, number, plain };
+      cells.push(entry);
+      input.addEventListener('focus', () => {
+        cells.forEach(c => c.input.classList.toggle('focused-group', c.number === number));
+        input.select();
+      });
+      input.addEventListener('keydown', e => handleKey(e, entry));
+      input.addEventListener('input', e => handleInput(e, entry));
+      return cell;
+    }
+
+    // Shows a guess in every box with the same number
+    function fill(number, letter, state) {
+      cells.filter(c => c.number === number).forEach(c => {
+        c.input.value = letter;
+        c.input.classList.remove('correct', 'wrong');
+        void c.input.offsetWidth; // restart the shake
+        if (state) c.input.classList.add(state);
+        c.input.readOnly = state === 'correct';
+      });
+    }
+
+    function say(message, state = '') {
+      $('status').textContent = message;
+      $('status').className = state;
+    }
+
+    function handleInput(e, entry) {
+      const typed = (e.data || entry.input.value).toUpperCase().replace(/[^A-Z]/g, '').slice(-1);
+      if (!typed) {
+        fill(entry.number, '');
+        say('');
+        return;
+      }
+      if (typed !== entry.plain) {
+        fill(entry.number, typed, 'wrong');
+        say(typed + ' is wrong for number ' + entry.number + '. Try another letter.', 'wrong');
+        entry.input.select();
+        return;
+      }
+      fill(entry.number, typed, 'correct');
+      say('Yes! Number ' + entry.number + ' is ' + typed + '.', 'correct');
+      if (cells.every(c => c.input.readOnly)) win();
+      else move(entry, 1, true);
+    }
+
+    function handleKey(e, entry) {
+      if (e.key === 'ArrowRight' || e.key === 'ArrowLeft') {
+        e.preventDefault();
+        move(entry, e.key === 'ArrowRight' ? 1 : -1);
+      } else if (e.key === 'Backspace' && (entry.input.readOnly || !entry.input.value)) {
+        e.preventDefault();
+        move(entry, -1);
+      }
+    }
+
+    // Goes to the next box; after a right answer, to the next one still unsolved
+    function move(entry, step, unsolvedOnly) {
+      const start = cells.indexOf(entry);
+      for (let k = 1; k < cells.length; k++) {
+        const c = cells[(start + step * k + cells.length * k) % cells.length];
+        if (!unsolvedOnly || !c.input.readOnly) { c.input.focus(); return; }
+      }
+    }
+
+    function win() {
+      if (solved) return;
+      solved = true;
+      document.activeElement.blur();
+      cells.forEach(c => c.input.classList.remove('focused-group'));
+      say('');
+      $('attribution').textContent = '— ' + quote.author + ', ' + quote.source;
+      $('win-msg').style.display = 'block';
+      $('next-btn').style.display = 'inline-block';
+      window.support?.milestone({ title: "You cracked it!", text: "These puzzles are free. If you enjoyed them, you can leave a tip. It goes to me, Alex, and helps me keep building.", after: 2 });
+    }
+
+    nextQuote();
   </script>
 </body>
 </html>
