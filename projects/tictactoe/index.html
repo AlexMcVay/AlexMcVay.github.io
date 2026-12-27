@@ -117,6 +117,7 @@
 
     a.back-link:hover { color: #eee; }
   </style>
+<script src="https://alexmcvay.icu/support.js?v=2" defer></script>
 </head>
 <body>
   <a class="back-link" href="../../index.html">← Portfolio</a>
@@ -239,6 +240,7 @@
     }
 
     function endGame({ winner, line }) {
+      window.support?.milestone({ title: "Good game!", text: "This is free to play. If you had fun, you can leave a tip. It goes to me, Alex, and helps me keep building.", after: 3 });
       gameOver = true;
       if (winner) {
         scores[winner]++;

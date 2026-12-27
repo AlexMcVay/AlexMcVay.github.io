@@ -163,6 +163,7 @@
 
     a.back-link:hover { color: #3a2a1a; }
   </style>
+<script src="https://alexmcvay.icu/support.js?v=2" defer></script>
 </head>
 <body>
   <a class="back-link" href="../../index.html">← Portfolio</a>
@@ -386,6 +387,7 @@
       const allCorrect = allCells.every(c => c.input.classList.contains('correct'));
       if (allCorrect && !solved) {
         solved = true;
+        window.support?.milestone({ title: "You cracked it!", text: "These puzzles are free. If you enjoyed them, you can leave a tip. It goes to me, Alex, and helps me keep building.", after: 2 });
         document.getElementById('win-msg').style.display = 'block';
         document.getElementById('next-btn').style.display = 'inline-block';
       }

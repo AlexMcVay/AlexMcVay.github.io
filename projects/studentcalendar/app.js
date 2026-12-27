@@ -53,6 +53,7 @@ $(document).ready(function() {
 
     // Update the schedule array
     schedule.push(event);
+    window.support?.milestone({ title: "Your week is taking shape", text: "This planner is free. If it helps, you can leave a tip. It goes to me, Alex, and helps me keep building.", after: 5 });
     save("planner-schedule", schedule);
   }
 

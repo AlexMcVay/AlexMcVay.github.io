@@ -301,6 +301,7 @@ canvas.staff-canvas { display: block; cursor: crosshair; width: 100%; }
 
 #audio-trigger, #json-trigger { display: none; }
 </style>
+<script src="https://alexmcvay.icu/support.js?v=2" defer></script>
 </head>
 <body>
 
@@ -934,6 +935,7 @@ function generatePDF() {
   }
 
   doc.save((state.meta.title || 'song').replace(/\s+/g, '-').toLowerCase() + '.pdf');
+  window.support?.milestone({ title: "Your lead sheet is ready", text: "This tool is free. If it helped your song along, you can leave a tip. It goes to me, Alex, and helps me keep building.", after: 1 });
 }
 
 // ═══════════════════════════════════════════
