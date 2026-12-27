@@ -15,7 +15,7 @@
   let shownHere = false;
 
   const css = `
-    .support-prompt { box-sizing: border-box; width: min(400px, calc(100vw - 32px)); padding: 28px; border: 0; border-radius: 16px;
+    .support-prompt { box-sizing: border-box; margin: auto; width: min(400px, calc(100vw - 32px)); padding: 28px; border: 0; border-radius: 16px;
       background: light-dark(#fff, #1c2430); color: light-dark(#22303c, #e8eef3); color-scheme: light dark;
       font: 17px/1.5 system-ui, sans-serif; text-align: center; box-shadow: 0 12px 40px rgb(0 0 0 / .35); }
     .support-prompt::backdrop { background: rgb(0 0 0 / .5); }

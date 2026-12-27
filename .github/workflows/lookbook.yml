@@ -35,3 +35,15 @@ jobs:
       - name: Report a source that failed
         if: steps.check.outputs.code == '2'
         run: echo "::error::A source could not be read. See the log above."; exit 1
+
+  # GitHub can drop a schedule without telling anyone, so this one keeps an eye on
+  # the VA schools site. A failure here emails the repo owner.
+  watch-va-schools:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - run: |
+          checked=$(curl -fsS --retry 3 https://alexmcvay.icu/VaOverseasSchools/data.json | jq -r .checked.schools)
+          age=$(( ($(date +%s) - $(date -d "$checked" +%s)) / 86400 ))
+          echo "VA schools last updated $checked ($age days ago)"
+          [ "$age" -lt 3 ] || { echo "::error::The VA schools site has not updated for $age days"; exit 1; }
