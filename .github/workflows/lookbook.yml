@@ -1,0 +1,37 @@
+name: Update lookbook
+on:
+  schedule:
+    - cron: '47 9,21 * * *'   # twice a day, UTC
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths: ['lookbook/updater/app.py', 'lookbook/updater/page.html', 'lookbook/updater/aliases.json', '.github/workflows/lookbook.yml']
+permissions:
+  contents: write
+concurrency:
+  group: update-lookbook
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@v5
+      - name: Look for new collections
+        id: check
+        run: |
+          code=0; python3 lookbook/updater/app.py --once | tee /tmp/check.log || code=${PIPESTATUS[0]}
+          echo "code=$code" >> "$GITHUB_OUTPUT"
+          [ "$code" = 0 ] || [ "$code" = 2 ]
+      - name: Rebuild and publish
+        run: |
+          python3 lookbook/updater/app.py --build lookbook/index.html
+          { echo '```'; cat /tmp/check.log; echo '```'; } >> "$GITHUB_STEP_SUMMARY"
+          new=$(grep -c '  + ' /tmp/check.log || true)
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add lookbook
+          git commit -m "Update lookbook: checked, $new new"   # also refreshes "Last checked" on the page
+          git pull --rebase && git push
+      - name: Report a source that failed
+        if: steps.check.outputs.code == '2'
+        run: echo "::error::A source could not be read. See the log above."; exit 1

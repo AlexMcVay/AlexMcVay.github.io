@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Runway look picker</title><meta name="description" content="Browse, select and export fashion week looks from New York, Milan and Paris by season or brand."><meta name="referrer" content="no-referrer">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bodoni+Moda:opsz,wght@6..96,500;6..96,700&family=Instrument+Sans:wght@400;500;600&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#121011);--ink:light-dark(#141112,#f6f1ef);--mut:light-dark(#655e5e,#b3a9a7);--line:light-dark(#ddd7d5,#3a3434);--soft:light-dark(#f3efed,#211d1e);--red:light-dark(#d9142b,#ff5a62);--onred:light-dark(#fff,#1a0507)}
+*{box-sizing:border-box;min-width:0}html{scroll-padding-top:140px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.45 "Instrument Sans",system-ui,sans-serif;overflow-x:clip;padding-bottom:96px}
+h1,h2,h3{font-family:"Bodoni Moda",Didot,Georgia,serif;margin:0;line-height:1.05}
+button,select,input,textarea{font:inherit;color:inherit}
+button,select,.in{min-height:44px;border:1px solid var(--line);background:var(--bg);border-radius:3px;padding:0 14px}
+button{cursor:pointer}button:disabled{opacity:.45;cursor:default}:focus-visible{outline:3px solid var(--red);outline-offset:2px}
+a{color:inherit}.pri{background:var(--red);color:var(--onred);border-color:var(--red);font-weight:600}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+header{padding:22px max(16px,3vw) 14px;display:flex;flex-wrap:wrap;gap:6px 24px;align-items:baseline;justify-content:space-between}
+h1{font-size:clamp(32px,5vw,50px);font-weight:700}header p{margin:0;color:var(--mut);max-width:62ch}
+#bar{position:sticky;top:0;z-index:5;background:var(--bg);border-block:1px solid var(--line);padding:10px max(16px,3vw)}
+.row{display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#q{flex:1 1 200px;font-size:16px}select{font-size:16px;max-width:100%}
+.seg{display:flex}.seg button{border-radius:0;margin-left:-1px}.seg button:first-child{border-radius:3px 0 0 3px;margin:0}.seg button:last-child{border-radius:0 3px 3px 0}
+.seg [aria-pressed=true]{background:var(--ink);color:var(--bg);border-color:var(--ink)}
+#jump{display:flex;gap:2px;overflow-x:auto;margin-top:8px}#jump button{flex:none;border:0;min-width:40px;padding:0 10px;font-weight:600}#jump button:hover{color:var(--red)}
+main{padding:0 max(16px,3vw)}
+.g{font-size:clamp(28px,4vw,44px);font-weight:700;padding:40px 0 4px}
+.c{padding:22px 0 26px;border-bottom:1px solid var(--line)}
+.h{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;justify-content:space-between;margin-bottom:12px}
+.h h3{font-size:25px;font-weight:500}.h p{margin:3px 0 0;font-size:14px;color:var(--mut)}.h .row button{font-size:14px;padding:0 12px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+@media(max-width:520px){#bar{position:static}.grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:6px}#filters{display:none}#filters.on{display:flex}#ft{display:block!important}.h .row{width:100%}}
+.k{position:relative;background:var(--soft);aspect-ratio:2/3;overflow:hidden}
+.k .v{all:unset;cursor:zoom-in;display:block;width:100%;height:100%}.k .v:focus-visible{outline:3px solid var(--red);outline-offset:-3px}
+.k img{width:100%;height:100%;object-fit:cover;object-position:top;display:block}
+.k .n{position:absolute;left:0;bottom:0;background:var(--bg);font-size:13px;padding:2px 7px;pointer-events:none}
+.k .p{position:absolute;right:0;bottom:0;width:44px;height:44px;min-height:0;padding:0;border:0;border-radius:0;background:var(--bg);font-size:22px;line-height:1}
+.k.on{outline:4px solid var(--red)}.k.on .p{background:var(--red);color:var(--onred)}
+.k.bad::after{content:"Photo unavailable at source";position:absolute;inset:40% 8px auto;text-align:center;font-size:13px;color:var(--mut)}
+.more{margin-top:12px}
+#tray{position:fixed;inset:auto 0 0;z-index:6;background:var(--ink);color:var(--bg);padding:12px max(16px,3vw) calc(12px + env(safe-area-inset-bottom,0px));display:flex;gap:10px;align-items:center;justify-content:space-between}
+#tray strong{font-size:18px}
+dialog{border:0;padding:0;background:var(--bg);color:var(--ink);max-width:none;max-height:none}dialog::backdrop{background:#000b}
+#box{width:100vw;height:100dvh}#box[open]{display:grid;grid-template-columns:minmax(0,1fr) 340px}
+#box figure{margin:0;background:var(--soft);display:grid;place-items:center;height:100dvh;overflow:hidden}#box img{max-width:100%;max-height:100dvh;display:block}
+#side{padding:20px;overflow:auto;height:100dvh}#side h2{font-size:30px}#side p{margin:6px 0;color:var(--mut)}
+@media(max-width:760px){#box[open]{display:block;overflow:auto}#box figure{height:62dvh}#box img{max-height:62dvh}#side{height:auto}}
+.tags{display:flex;flex-wrap:wrap;gap:6px;margin:8px 0 14px}.tags button{padding:0 12px;font-size:15px}.tags [aria-pressed=true]{background:var(--red);color:var(--onred);border-color:var(--red)}
+label.f{display:block;font-weight:600;margin-top:16px}textarea,#side .in{width:100%;border:1px solid var(--line);background:var(--bg);border-radius:3px;padding:10px;margin-top:6px;font-size:16px}
+#sel{width:min(1000px,100vw);height:min(92dvh,1000px);margin:auto}#sel[open]{display:flex;flex-direction:column}
+#sel .top{padding:18px 20px;border-bottom:1px solid var(--line)}#sel h2{font-size:32px;margin-bottom:12px}#list{overflow:auto;padding:0 20px 20px;flex:1}
+.it{display:grid;grid-template-columns:72px minmax(0,1fr) auto;gap:14px;padding:12px 0;border-bottom:1px solid var(--line);align-items:center}.it img{width:72px;height:108px;object-fit:cover;object-position:top;background:var(--soft)}.it b{display:block}.it span{color:var(--mut);font-size:14px}
+#msg{position:fixed;left:50%;bottom:92px;transform:translateX(-50%);background:var(--red);color:var(--onred);padding:10px 18px;border-radius:3px;z-index:9;max-width:90vw}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)}#ft{display:none}
+</style></head><body>
+<header><h1>Runway look picker</h1><div><p id="sum"></p><p id="upd"></p></div></header>
+<div id="bar"><div class="row"><label class="sr" for="q">Search brand</label><input class="in" id="q" type="search" placeholder="Search brand" list="brands" autocomplete="off"><datalist id="brands"></datalist>
+<div class="seg" role="group" aria-label="Organize by"><button data-g="s">By season</button><button data-g="b">By brand</button><button data-g="c">By city</button></div><button id="ft" aria-expanded="false">Filters</button>
+<div class="row" id="filters"><select id="fc" aria-label="City"></select><select id="fs" aria-label="Season"></select><select id="fl" aria-label="Line"></select><select id="ft2" aria-label="Show type"></select><select id="fa" aria-label="When added"><option value="">Added any time</option><option value="7">Added in last 7 days</option><option value="30">Added in last 30 days</option></select><button id="clr">Reset</button></div></div><div id="jump" aria-label="Jump to"></div></div>
+<main id="m"></main><div id="end" style="height:1px"></div>
+<footer style="padding:32px max(16px,3vw);color:var(--mut);font-size:14px">Photos load from FHCM, Camera Nazionale della Moda Italiana, Oui Speak Fashion and Fashionsnap, and belong to the houses and photographers. This is an independent project and isn’t affiliated with them.</footer>
+<div id="tray"><strong id="cnt" aria-live="polite"></strong><button class="pri" id="open">Review and export</button></div>
+<dialog id="box" aria-label="Look detail"><figure><img id="big" alt=""></figure><div id="side"><div class="row"><button id="prev">Previous</button><button id="next">Next</button><button id="x">Close</button></div>
+<h2 id="bt" style="margin-top:18px"></h2><p id="bs"></p><button class="pri" id="bsel" style="width:100%;margin-top:8px"></button>
+<label class="f">Pieces you want from this look</label><div class="tags" id="tags"></div><label class="f" for="note">Notes</label><textarea id="note" rows="3" placeholder="Red wool skirt, black lace bralette"></textarea><p id="bk"></p><p><a id="bi" target="_blank" rel="noopener">Open full-size photo</a><br><a id="bu" target="_blank" rel="noopener">Open collection page</a></p></div></dialog>
+<dialog id="sel" aria-label="Your selection"><div class="top"><div class="row" style="justify-content:space-between"><h2>Your selection</h2><button id="sx">Close</button></div>
+<div class="row"><label for="so">Organize by</label><select id="so"><option value="b">Brand</option><option value="s">Season</option><option value="c">City</option><option value="t">Order picked</option></select></div>
+<div class="row" style="margin-top:10px"><button class="pri" data-x="html">Lookbook (print or PDF)</button><button data-x="csv">Spreadsheet (CSV)</button><button data-x="json">Backup (JSON)</button><button data-x="copy">Copy photo links</button><button id="imp">Load backup</button><button id="wipe">Clear all</button><input type="file" id="file" accept=".json" hidden></div></div><div id="list"></div></dialog>
+<div id="msg" role="status" hidden></div>
+<script id="data" type="application/json">/*DATA*/</script>
+<script>{
+const $=i=>document.getElementById(i),Z=JSON.parse($('data').textContent),D=Z.c,E=s=>String(s??'').replace(/[&<>"']/g,c=>'&#'+c.charCodeAt()+';');
+D.forEach((c,i)=>{c.id=i;c.i=c.i.map(x=>c.p+x+c.z);c.ti=c.s+' '+(c.l=='Haute couture'?'':c.l);c.ti=c.ti.trim()});
+const file=u=>u.split('/').slice(3).join('/').split('?')[0],at=new Map();D.forEach(c=>c.i.forEach((u,n)=>at.set(c.o+'|'+c.u+'|'+file(u),[c,n])));
+const key=(c,n)=>c.o+'|'+c.u+'|'+file(c.i[n]);
+const th=u=>u.includes('ouispeak')?`https://i0.wp.com/${u.split('://')[1]}?w=420&ssl=1`:u.includes('fashionsnap')?u.replace('width=1200','width=400'):u.replace('__R15BTRANSP___','__W353R79BTRANSP___');
+const lg=u=>u.includes('ouispeak')?`https://i0.wp.com/${u.split('://')[1]}?w=1600&ssl=1`:u.includes('fhcm')?u.split('?')[0].replace('/styles/lkt/public',''):u;
+const orig=u=>u.includes('fhcm')?lg(u):u;
+const SO=[...new Map(D.map(c=>[c.s,c.r]))].sort((a,b)=>b[1]-a[1]).map(x=>x[0]),CO=['New York','Milan','Paris'];
+const P=['Top','Shirt','Knitwear','Jacket','Coat','Dress','Skirt','Trousers','Shorts','Suit','Shoes','Bag','Jewelry','Hat','Belt','Eyewear'];
+const snap=(c,n)=>({b:c.b,c:c.c,s:c.s,l:c.l,t:c.t,u:c.u,o:c.o,k:c.k,ti:c.ti,r:c.r,n,i:c.i[n]});let S={},V={g:'s'};const ls=(k,v)=>{try{if(v===undefined)return JSON.parse(localStorage.getItem(k));localStorage.setItem(k,JSON.stringify(v))}catch{return null}};
+const load=o=>{for(const k in o||{}){const v=o[k]||{};if(!at.has(k)&&v.c?.i&&/^https:\/\//.test(v.c.i)&&/^https:\/\//.test(v.c.u)){const c={...v.c,id:D.length,x:1,i:[]};c.i[v.c.n]=v.c.i;D.push(c);at.set(k,[c,v.c.n])}if(at.has(k)){const[c,n]=at.get(k);S[k]={p:(Array.isArray(v.p)?v.p:[]).filter(x=>P.includes(x)),n:String(v.n||''),t:+v.t||0,c:snap(c,n)}}}};
+
+load(ls('rlp-sel'));V={...V,...ls('rlp-view')};if(!'sbc'.includes(V.g))V.g='s';
+const say=t=>{$('msg').textContent=t;$('msg').hidden=false;clearTimeout(say.t);say.t=setTimeout(()=>$('msg').hidden=true,3000)};
+const fold=s=>s.normalize('NFKD').replace(/[\u0300-\u036f’'.]/g,'').toLowerCase(),L=D.reduce((a,c)=>a+c.i.length,0),nf=n=>n.toLocaleString('en-US'),cmp=(a,b)=>fold(a.b).localeCompare(fold(b.b));
+$('brands').innerHTML=[...new Set(D.map(c=>c.b))].sort((a,b)=>fold(a).localeCompare(fold(b))).map(b=>`<option value="${E(b)}">`).join('');
+const opt=(id,k,all,ord)=>{const v=[...new Set(D.map(c=>c[k]))];if(ord)v.sort((a,b)=>ord.indexOf(a)-ord.indexOf(b));$(id).innerHTML=`<option value="">${all}</option>`+v.map(x=>`<option>${E(x)}</option>`).join('');$(id).value=V[id]||'';if($(id).selectedIndex<0)$(id).value=''};
+opt('fc','c','All cities',CO);opt('fs','s','All seasons',SO);opt('fl','l','All lines');opt('ft2','t','All formats');$('q').value=V.q||'';$('fa').value=V.fa||'';
+let R=[],pos=0,last='';
+const gof=c=>V.g=='b'?c.b:V.g=='c'?c.c:c.ti;
+const card=(c,n)=>{const k=key(c,n),o=S[k];return `<div class="k${o?' on':''}" data-c="${c.id}" data-n="${n}"><button class="v" aria-label="View ${E(c.b)} look ${n+1}"><img loading="lazy" decoding="async" src="${E(th(c.i[n]))}" alt=""></button><span class="n">${n+1}</span><button class="p" aria-pressed="${!!o}" aria-label="Select ${E(c.b)} look ${n+1}">${o?'✓':'+'}</button></div>`};
+const FIRST=12;
+const block=c=>`<section class="c" data-c="${c.id}"><div class="h"><div><h3>${E(V.g=='b'?c.ti:c.b)}</h3><p>${E([V.g=='c'||V.g=='b'?(V.g=='b'?c.c:c.ti):c.c,c.t,c.d,c.i.length+' looks'].filter(Boolean).join(' · '))}</p></div><div class="row"><button data-a="all">Select all ${c.i.length}</button><a href="${E(c.u)}" target="_blank" rel="noopener">Source: ${E(c.o)}</a></div></div><div class="grid">${c.i.slice(0,FIRST).map((_,n)=>card(c,n)).join('')}</div>${c.i.length>FIRST?`<button class="more" data-a="more">Show all ${c.i.length} looks</button>`:''}</section>`;
+const add=(n=6)=>{let h='';for(const c of R.slice(pos,pos+n)){const g=gof(c);if(g!=last){h+=`<h2 class="g">${E(g)}</h2>`;last=g}h+=block(c)}pos+=n;$('m').insertAdjacentHTML('beforeend',h)};
+const fill=()=>{let i=0;while(pos<R.length&&$('end').getBoundingClientRect().top<innerHeight+1500&&i++<20)add()};
+const draw=(from=0)=>{pos=from;last='';$('m').innerHTML=R.length?'':'<p style="padding:40px 0">No collections match. Reset the filters or try another brand.</p>';if(from&&R[from-1]&&gof(R[from-1])==gof(R[from])){}
+ if(from)$('m').innerHTML=`<p style="padding-top:16px"><button id="topb">Back to the start of the list</button></p>`;fill()};
+const run=()=>{for(const i of['fc','fs','fl','ft2','fa','q'])V[i]=$(i).value;ls('rlp-view',V);const q=fold(V.q.trim());
+ R=D.filter(c=>!c.x&&(!V.fa||Date.now()-Date.parse(c.a)<V.fa*864e5)&&(!V.fc||c.c==V.fc)&&(!V.fs||c.s==V.fs)&&(!V.fl||c.l==V.fl)&&(!V.ft2||c.t==V.ft2)&&(!q||fold(c.b).includes(q)));
+ const so=(a,b)=>SO.indexOf(a.s)-SO.indexOf(b.s)||b.l.localeCompare(a.l);R.sort(V.g=='b'?(a,b)=>cmp(a,b)||so(a,b):V.g=='c'?(a,b)=>CO.indexOf(a.c)-CO.indexOf(b.c)||so(a,b)||cmp(a,b):(a,b)=>so(a,b)||cmp(a,b));
+ document.querySelectorAll('[data-g]').forEach(b=>b.setAttribute('aria-pressed',b.dataset.g==V.g));
+ const J=new Map();R.forEach((c,i)=>{const f=fold(c.b)[0],g=V.g=='b'?(/[a-z]/.test(f)?f.toUpperCase():'0–9'):gof(c);if(!J.has(g))J.set(g,i)});$('jump').innerHTML=[...J].map(([g,i])=>`<button data-i="${i}">${E(g)}</button>`).join('');
+ $('sum').textContent=`${nf(R.reduce((a,c)=>a+c.i.length,0))} of ${nf(L)} photos, ${nf(new Set(R.map(c=>c.b)).size)} brands. New York, Milan and Paris.`;draw()};
+const save=()=>{ls('rlp-sel',S);const n=Object.keys(S).length;$('cnt').textContent=n?`${nf(n)} look${n>1?'s':''} selected`:'No looks selected yet';$('open').disabled=false};
+const paint=(c,n)=>document.querySelectorAll(`.k[data-c="${c.id}"][data-n="${n}"]`).forEach(e=>{const o=!!S[key(c,n)];e.classList.toggle('on',o);const p=e.querySelector('.p');p.textContent=o?'✓':'+';p.setAttribute('aria-pressed',o)});
+const pick=(c,n,on)=>{const k=key(c,n);if(on??!S[k])S[k]??={p:[],n:'',t:Date.now(),c:snap(c,n)};else delete S[k];paint(c,n)};
+let cur;const show=(c,n)=>{cur=[c,n];const u=c.i[n],o=S[key(c,n)],b=$('big');b.onerror=()=>{b.onerror=null;b.src=th(u)};b.src=lg(u);b.alt=`${c.b}, ${c.ti}, look ${n+1}`;$('bt').textContent=c.b;$('bs').textContent=`${c.ti}, ${c.c}. Photo ${n+1} of ${c.i.length}`;$('bsel').textContent=o?'Remove from selection':'Add to selection';$('tags').innerHTML=P.map(p=>`<button aria-pressed="${!!o?.p.includes(p)}">${p}</button>`).join('');$('note').value=o?.n||'';$('bk').textContent='Photo: '+c.k;$('bi').href=orig(u);$('bu').href=c.u;$('prev').disabled=!n;$('next').disabled=n==c.i.length-1;if(!$('box').open)$('box').showModal()};
+const step=d=>{const n=cur[1]+d;if(cur[0].i[n])show(cur[0],n)};
+$('m').onclick=e=>{const b=e.target.closest('button');if(!b)return;if(b.id=='topb'){draw();return scrollTo(0,0)}const k=b.closest('.k'),s=b.closest('.c'),c=D[(k||s).dataset.c];if(k){const n=+k.dataset.n;if(b.className=='p'){pick(c,n);save()}else show(c,n)}
+ else if(b.dataset.a=='more'){s.querySelector('.grid').insertAdjacentHTML('beforeend',c.i.slice(FIRST).map((_,n)=>card(c,n+FIRST)).join(''));b.remove()}
+ else{const all=c.i.every((_,n)=>S[key(c,n)]);if(all&&c.i.some((_,n)=>{const o=S[key(c,n)];return o.n||o.p.length}))return say('Some of these looks have pieces or notes. Remove them one by one.');c.i.forEach((_,n)=>pick(c,n,!all));b.textContent=all?`Select all ${c.i.length}`:'Unselect all';save()}};
+document.addEventListener('error',e=>{if(e.target.tagName=='IMG')e.target.closest('.k')?.classList.add('bad')},true);
+$('bsel').onclick=()=>{pick(...cur);save();show(...cur)};$('tags').onclick=e=>{const b=e.target.closest('button');if(!b)return;pick(...cur,true);const o=S[key(...cur)],t=b.textContent;o.p=o.p.includes(t)?o.p.filter(x=>x!=t):[...o.p,t];save();show(...cur)};
+$('note').oninput=e=>{pick(...cur,true);S[key(...cur)].n=e.target.value;$('bsel').textContent='Remove from selection';save()};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);$('x').onclick=()=>$('box').close();$('box').onkeydown=e=>{if(e.target.id=='note')return;if(e.key=='ArrowLeft')step(-1);if(e.key=='ArrowRight')step(1)};$('box').onclose=()=>{if($('sel').open)list()};
+document.querySelectorAll('[data-g]').forEach(b=>b.onclick=()=>{V.g=b.dataset.g;run();scrollTo(0,0)});for(const i of['fc','fs','fl','ft2','fa'])$(i).onchange=()=>{run();scrollTo(0,0)};let tm;$('q').oninput=()=>{clearTimeout(tm);tm=setTimeout(()=>{run();scrollTo(0,0)},200)};
+$('clr').onclick=()=>{for(const i of['fc','fs','fl','ft2','fa','q'])$(i).value='';run()};$('ft').onclick=()=>$('ft').setAttribute('aria-expanded',$('filters').classList.toggle('on'));
+$('jump').onclick=e=>{const b=e.target.closest('button');if(b){scrollTo(0,0);draw(+b.dataset.i)}};
+addEventListener('scroll',fill,{passive:true});addEventListener('resize',fill);
+const rows=()=>{const o=$('so').value;return Object.keys(S).map(k=>[...at.get(k),S[k],k]).sort((a,b)=>o=='t'?a[2].t-b[2].t:o=='s'?SO.indexOf(a[0].s)-SO.indexOf(b[0].s)||cmp(a[0],b[0])||a[0].id-b[0].id||a[1]-b[1]:o=='c'?CO.indexOf(a[0].c)-CO.indexOf(b[0].c)||cmp(a[0],b[0])||a[0].id-b[0].id||a[1]-b[1]:cmp(a[0],b[0])||a[0].id-b[0].id||a[1]-b[1])};
+const list=()=>{const r=rows();$('list').innerHTML=r.map(([c,n,o])=>`<div class="it" data-c="${c.id}" data-n="${n}"><img loading="lazy" src="${E(th(c.i[n]))}" alt=""><div><b>${E(c.b)}, look ${n+1}</b><span>${E(c.ti)}, ${E(c.c)}${o.p.length?'<br>'+E(o.p.join(', ')):''}${o.n?'<br>'+E(o.n):''}</span></div><div><button data-e>Edit</button> <button data-r>Remove</button></div></div>`).join('')||'<p>Nothing here yet. Tap + on any look, then come back to export.</p>';document.querySelectorAll('[data-x]').forEach(b=>b.disabled=!r.length);$('wipe').disabled=!r.length};
+$('open').onclick=()=>{list();$('sel').showModal()};$('sx').onclick=()=>$('sel').close();$('so').onchange=list;$('list').onclick=e=>{const b=e.target.closest('button');if(!b)return;const i=b.closest('.it'),c=D[i.dataset.c],n=+i.dataset.n;if('r'in b.dataset){pick(c,n,false);save();list()}else show(c,n)};
+let arm=0;$('wipe').onclick=()=>{if(!arm){arm=1;$('wipe').textContent='Tap again to clear';setTimeout(()=>{arm=0;$('wipe').textContent='Clear all'},3000);return}const r=rows();S={};r.forEach(([c,n])=>paint(c,n));save();list()};
+const dl=(n,t,m)=>{const a=document.createElement('a');a.href=URL.createObjectURL(new Blob([t],{type:m}));a.download=n;document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(a.href),9e3);say('Saved '+n)};
+const csv=v=>{v=String(v);if(/^[=+\-@\t]/.test(v))v="'"+v;return '"'+v.replace(/"/g,'""')+'"'};
+const X={csv(){dl('runway-selection.csv','\ufeff'+[['Brand','Season','Line','City','Look','Pieces','Notes','Photo','Collection page','Credit'],...rows().map(([c,n,o])=>[c.b,c.s,c.l,c.c,n+1,o.p.join('; '),o.n,orig(c.i[n]),c.u,c.k])].map(r=>r.map(csv).join(',')).join('\r\n'),'text/csv')},
+json(){dl('runway-selection.json',JSON.stringify({selection:S},null,1),'application/json')},
+async copy(){try{await navigator.clipboard.writeText(rows().map(([c,n])=>orig(c.i[n])).join('\n'));say('Photo links copied')}catch{say('Copy was blocked. Use the CSV, which has the same links.')}},
+html(){dl('runway-lookbook.html',`<!DOCTYPE html><meta charset="utf-8"><meta name="viewport" content="width=device-width"><meta name="referrer" content="no-referrer"><title>Runway lookbook</title><style>body{font:14px/1.4 system-ui;margin:24px;color:#111;background:#fff}h1{font:700 40px Didot,Georgia,serif;margin:0 0 20px}main{display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:20px}figure{margin:0;break-inside:avoid}img{width:100%;aspect-ratio:2/3;object-fit:cover;object-position:top}b{display:block;font-size:16px}small{color:#666}@media print{button{display:none}main{grid-template-columns:repeat(3,1fr)}}</style><button onclick="print()">Print or save as PDF</button><h1>Runway lookbook</h1><main>${rows().map(([c,n,o])=>`<figure><img src="${E(c.i[n].includes('fhcm')?lg(c.i[n]):c.i[n].includes('ouispeak')?th(c.i[n]).replace('420','800'):c.i[n])}" alt=""><b>${E(c.b)}, look ${n+1}</b>${E(c.ti)}, ${E(c.c)}${o.p.length?'<br>'+E(o.p.join(', ')):''}${o.n?'<br>'+E(o.n):''}<br><small>Photo: ${E(c.k)}</small></figure>`).join('')}</main>`,'text/html')}};
+document.querySelectorAll('[data-x]').forEach(b=>b.onclick=()=>X[b.dataset.x]());
+$('imp').onclick=()=>$('file').click();$('file').onchange=async e=>{try{const b=Object.keys(S).length;load(JSON.parse(await e.target.files[0].text()).selection);save();run();list();say(`${Object.keys(S).length-b} looks added`)}catch{say('That file is not a backup from this page.')}e.target.value=''};
+{const m=Z.meta,b=Object.entries(m.sources||{}).filter(x=>x[1]!='ok').map(x=>x[0]);$('upd').textContent=(m.busy?'Checking for new collections now. Reload in about 10 minutes. ':'')+(m.checked?'Last checked '+new Date(m.checked).toLocaleString([],{dateStyle:'medium',timeStyle:'short'})+'. ':'')+(b.length?'Problem reading '+b.join(', ')+'; it will retry at the next check.':'')}
+run();save();
+}</script></body></html>

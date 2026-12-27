@@ -11,23 +11,27 @@ filterButtons.forEach(button => {
 });
 
 function filterCards(button) {
-  const tag = button.dataset.tag;
-  console.log("filterCards called with tag:", tag);
+  const tag = button.dataset.tag.toLowerCase();
 
-  filterButtons.forEach(btn => btn.classList.toggle("active", btn === button));
+  filterButtons.forEach(btn => {
+    btn.classList.toggle("active", btn === button);
+    btn.setAttribute("aria-pressed", btn === button);
+  });
 
-  // Filter cards
+  // Tags are written in mixed case, so compare them in lower case
   cards.forEach(card => {
-    let cardTags = card.dataset.tags.split(" ");
-      
+    const cardTags = card.dataset.tags.toLowerCase().trim().split(/\s+/);
     card.classList.toggle("hidden", tag !== "all" && !cardTags.includes(tag));
   });
 }
 
+const allButton = document.querySelector('.filter-buttons [data-tag="all"]');
+if (allButton) filterCards(allButton);
+
 
 //CONTACT FORM
 
-document.getElementById('contact-form').addEventListener('submit', function(event) {
+document.getElementById('contact-form')?.addEventListener('submit', function(event) {
   event.preventDefault(); // Prevent default form submission
 
   const name = document.getElementById('name').value;

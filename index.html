@@ -1,9 +1,11 @@
+<!DOCTYPE html>
 <html lang="en"><head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alex McVay's Portfolio</title>
     <link rel="stylesheet" type="text/css" href="style.css">
-    <script src="script.js"></script>
+    <meta name="description" content="Projects, skills and career timeline of Alex McVay, full stack software engineer.">
+    <script src="script.js" defer></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8521222198389355"
      crossorigin="anonymous"></script>
 </head>
@@ -26,7 +28,7 @@
         </nav>
     </header>
       
-    <section id="Projects">
+    <section id="projects">
         <h2>Projects and Skills</h2>
         <div class="filter-buttons">
             <button data-tag="all">All</button> <!-- All projects button DO NOT DELETE -->
@@ -53,14 +55,21 @@
           </div>
           
           <div class="cards">
+            <!-- lookbook/ is rebuilt twice a day by .github/workflows/lookbook.yml -->
+            <div class="card featured" data-tags="python javascript html5 css3 web UI/UX design scripting mobile">
+              <a href="https://alexmcvay.icu/lookbook/" target="_blank" rel="noopener noreferrer">
+                <h3>Runway Lookbook</h3>
+                <p>Browse more than 23,000 fashion week photos from New York, Milan and Paris by season or brand, pick looks, and export them. A Python crawler checks for new collections twice a day.</p>
+              </a>
+            </div>
             <div class="card" data-tags="UI/UX design css3 html5 JavaScript web mobile">
               <a href="https://alexmcvay.icu/color-changing-demonstration/" target="_blank" rel="noopener noreferrer">
                 <h3>Color Theme Finder</h3>
                 <p> A website to help you find a color palette and theme.</p>
               </a>
             </div>
-              <div class="card" data-tags=" ai machine-learning python api scripting web">
-                <a href="https://adsafassf-charlemagne.static.hf.space" target="_blank" rel="noopener noreferrer">
+              <div class="card" data-tags="ai machine-learning nlp python api scripting web">
+                <a href="https://huggingface.co/spaces/adsafassf/Charlemagne" target="_blank" rel="noopener noreferrer">
                     <h3>Charlemagne AI</h3>
                     <p>A specialized AI model deployment utilizing Hugging Face Spaces for interactive inference and natural language processing.</p>
                 </a>
@@ -72,7 +81,7 @@
               </a>
             </div>
             <div class="card" data-tags="design css3 html5 javascript scripting web UI/UX markdown mobile python">
-              <a href="https://alexmcvay.github.io/DragonFighter.github.io/" target="_blank" rel="noopener noreferrer">
+              <a href="https://alexmcvay.icu/DragonFighter.github.io/" target="_blank" rel="noopener noreferrer">
                 <h3>DragonFighter RPG</h3>
                 <p>A text-based monster fighting role-playing game.</p>
               </a>
@@ -90,7 +99,7 @@
               </a>
             </div>
             <div class="card" data-tags="UI/UX design css3 html5 JavaScript web mobile python">
-              <a href="https://alexmcvay.github.io/Contact-Card/" target="_blank" rel="noopener noreferrer">
+              <a href="https://alexmcvay.icu/Contact-Card/" target="_blank" rel="noopener noreferrer">
                 <h3>LinkTree Clone</h3>
                 <p>A linktree clone with a Download button for contact info.</p>
               </a>
@@ -102,13 +111,13 @@
               </a>
             </div>
             <div class="card" data-tags="UI/UX design css3 html5 javascript web mobile python">
-              <a href="https://alexmcvay.github.io/projects/tictactoe/" target="_blank" rel="noopener noreferrer">
+              <a href="https://alexmcvay.icu/projects/tictactoe/" target="_blank" rel="noopener noreferrer">
                 <h3>Tic Tac Toe</h3>
                 <p>A game of Tic Tac Toe — play vs AI or a friend.</p>
               </a>
             </div>
             <div class="card" data-tags="UI/UX design css3 html5 javascript frontend web SQL Database API c Dart python kaggle">
-              <a href="http://alexmcvay.icu/VaOverseasSchools/" target="_blank" rel="noopener noreferrer">
+              <a href="https://alexmcvay.icu/VaOverseasSchools/" target="_blank" rel="noopener noreferrer">
                 <h3> Overseas VA Schools</h3>
                 <p> A website for overseas VA  approved schools</p>
               </a>
@@ -120,7 +129,7 @@
                 </a>
               </div>
             <div class="card" data-tags="UI/UX design css3 html5 javascript frontend web SQL Database API c Dart python">
-              <a href="https://alexmcvay.github.io/projects/cryptogram/" target="_blank" rel="noopener noreferrer">
+              <a href="https://alexmcvay.icu/projects/cryptogram/" target="_blank" rel="noopener noreferrer">
                 <h3>Cryptogram</h3>
                 <p>An endless cryptogram game with famous quotes.</p>
               </a>
@@ -132,12 +141,14 @@
                 <p>A lead sheet tool for composing songs with chord-over-lyric notation, melody staff, and PDF export.</p>
               </a>
             </div>
+            <!-- Hidden: this link returns 404 while the customkareoketrainer repo is private. Restore the card once it is published.
             <div class="card" data-tags="UI/UX design css3 html5 JavaScript web python">
               <a href="https://alexmcvay.icu/customkareoketrainer/" target="_blank" rel="noopener noreferrer">
                 <h3>Karaoke Pitch Trainer</h3>
                 <p>Record vocals over a backing track with real-time pitch feedback, a scrolling melody guide, and WAV/MP3/MIDI export.</p>
               </a>
             </div>
+            -->
             <!-- Built from the private AlexMcVay/perfectpitch repo; projects/perfectpitch/ is generated by its deploy workflow. -->
             <div class="card" data-tags="UI/UX design css3 html5 javascript react web mobile API python">
               <a href="https://alexmcvay.icu/projects/perfectpitch/" target="_blank" rel="noopener noreferrer">
@@ -146,13 +157,67 @@
               </a>
             </div>
         </div>
-</div>
-          
-        
     </section>
     <section id="timeline">
         <h2>Timeline</h2>
-        <iframe src="timelinetrial.html" width="100%" height="600px" frameborder="0" title="Career Timeline"></iframe>
+        <ol class="timeline">
+            <li>
+                <details open>
+                    <summary><span class="years">2025–2026</span><span>Full Stack Software Developer, Sapphire Media</span></summary>
+                    <ul>
+                        <li>Engineered backend API endpoints for Stripe billing integrations, including user creation, payment method attachment, and automated charge processing for Enterprise and Brick &amp; Mortar clients</li>
+                        <li>Built a workflow to merge multiple package tables into a single packages_merged database table, improving data consistency and query efficiency</li>
+                        <li>Discovered and resolved a billing error where customers were not being charged for phone numbers; manually migrated all phone numbers and packages into the correct database tables</li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details>
+                    <summary><span class="years">2022–2025</span><span>Bachelor of Science in Computer Science and Information Systems, Villanova University</span></summary>
+                    <ul>
+                        <li>Graduated 2025</li>
+                        <li>Relevant coursework: Algorithms, Cybersecurity, Software Development, Data Structures, Cloud Computing, and Database Management</li>
+                        <li>Proficient in Python, Java, C, Web Development, Data Structures and SQL, with hands-on experience in software development and system analysis</li>
+                        <li>Conducting research and implementing network security protocols to safeguard digital infrastructure</li>
+                        <li>Developing and optimizing cloud-based applications with AWS and Google Cloud technologies</li>
+                        <li>Collaborating on real-world projects, including database-driven applications and algorithmic problem-solving</li>
+                        <li>Active member of tech-focused student organizations, such as VTEC setting up and managing tech events</li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details>
+                    <summary><span class="years">2023–2024</span><span>Software &amp; Data Engineering Intern, Naval Surface Warfare Center (NSWC)</span></summary>
+                    <ul>
+                        <li>Wrote and optimized 50+ complex SQL and T-SQL queries to manage large-scale simulation datasets (100K+ records), improving query performance by 40%</li>
+                        <li>Built automated data validation checks that reduced data inconsistencies by 35% across war game simulation databases</li>
+                        <li>Developed detailed documentation for database schemas, game mechanics, and software architecture to facilitate knowledge transfer</li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details>
+                    <summary><span class="years">2020–2021</span><span>Purchasing Department Assistant / Financial Assistant, City of Fort Walton Beach</span></summary>
+                    <ul>
+                        <li>Created a warehouse inventory database system using SQL, Python, VBA, and advanced Microsoft macros to assess inventory usability, anticipate needs, and purge obsolete products</li>
+                        <li>Developed Python and SQL automation scripts to collect and enter data for financial spreadsheets, decreasing manual labor by 50 hours per month</li>
+                        <li>Built scalable, fault-tolerant distributed systems using object-oriented architecture to estimate purchase requirements, increasing efficiency by approximately 20%</li>
+                        <li>Collaborated with IT department to implement database enhancements, resulting in faster data retrieval and improved reporting capabilities</li>
+                    </ul>
+                </details>
+            </li>
+            <li>
+                <details>
+                    <summary><span class="years">2016–2020</span><span>Inventory Accounting Manager &amp; Egress Technician, E-4 Senior Airman, United States Air Force</span></summary>
+                    <ul>
+                        <li>Designed and implemented an inventory tracking database system using SQL with distributed storage, indexing, and query optimization—now utilized internationally—improving tracking accuracy by 30%</li>
+                        <li>Built a predictive inventory model using SQL to automate parts ordering, reducing downtime and manual errors</li>
+                        <li>Spearheaded a new inventory protocol that reduced system errors by 25%; designed and executed training programs for the new PEB System across the team</li>
+                        <li>Oversaw tracking of all incoming and expended PEB items, utilizing SQL queries to extract data and generate reports for decision-making</li>
+                    </ul>
+                </details>
+            </li>
+        </ol>
     </section>
 
    <!-- TODO: #32 Add goals section
@@ -166,12 +231,6 @@
     </section>-->
 
 
-    <section id="contact">
-      
-     </section>
-    
-    
-    
     <footer>
        <p> Contact me at <a href="mailto:alya.mcvay@gmail.com">alya.mcvay@gmail.com</a></p>
         <p> This website was made by Alex McVay. If you like it star it on <a href="https://github.com/AlexMcVay">GitHub</a></p>
@@ -193,6 +252,7 @@
 " onclick="this.style.display='none'">
   <div style="
     background:#fff;
+    color:#1a1a1a;
     border-radius:12px;
     padding:32px 40px;
     max-width:340px;
