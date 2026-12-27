@@ -196,7 +196,7 @@ h2 { font-size: clamp(25px, 4.4vw, 46px); }
 #goals { padding-block: 60px 72px; }
 .map {
   position: relative;
-  height: 600px;
+  height: 640px;
   border: 3px solid var(--deep);
   border-radius: 16px;
   background: light-dark(#a9d8d0, #12323a);
@@ -208,7 +208,7 @@ h2 { font-size: clamp(25px, 4.4vw, 46px); }
 .map .land .hills { fill: light-dark(#5fae7b, #2b6a49); }
 .map .route path { stroke: var(--deep); stroke-width: 6; stroke-dasharray: 12 13; }
 .map ol { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
-.goal { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); width: 200px; }
+.goal { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); width: 224px; }
 .goal label {
   display: flex;
   gap: 11px;
@@ -225,9 +225,9 @@ h2 { font-size: clamp(25px, 4.4vw, 46px); }
 .goal.done label { background: #1f6b43; color: #fff; cursor: default; }
 .goal input { appearance: none; flex: none; width: 28px; height: 28px; margin: 0; border: 3px solid var(--deep); border-radius: 7px; cursor: inherit; }
 .goal input:checked { border-color: #ffd45c; background: #ffd45c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.500l4 4 8-9' fill='none' stroke='%2312301f' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat; }
-@media (max-width: 860px) {
-  .map { height: 860px; }
-  .goal { left: var(--mx); top: var(--my); width: 184px; }
+@media (max-width: 1100px) {
+  .map { height: 1180px; }
+  .goal { left: var(--mx); top: var(--my); width: 200px; }
 }
 
 /* Popups */
