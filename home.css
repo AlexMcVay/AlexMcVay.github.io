@@ -226,7 +226,7 @@ h2 { font-size: clamp(25px, 4.4vw, 46px); }
 .goal input { appearance: none; flex: none; width: 28px; height: 28px; margin: 0; border: 3px solid var(--deep); border-radius: 7px; cursor: inherit; }
 .goal input:checked { border-color: #ffd45c; background: #ffd45c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.500l4 4 8-9' fill='none' stroke='%2312301f' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat; }
 @media (max-width: 1100px) {
-  .map { height: 1180px; }
+  .map { height: 980px; }
   .goal { left: var(--mx); top: var(--my); width: 200px; }
 }
 

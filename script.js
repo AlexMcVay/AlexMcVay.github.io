@@ -62,21 +62,44 @@ document.getElementById("portfolio-card").addEventListener("click", e => {
 
 //GOALS
 
-const comebacks = [
-  ["Excuse me, whose goals are these? Put the pen down.", "Fine"],
-  ["Nice try. Checking the box is not the same as doing the thing.", "Worth a shot"],
-  ["Wow, you finished it for me? No, you did not.", "I did not"]
-];
-let lastComeback = -1;
+const deckSize = 18;
+let deck = [];
+let nextReply = fetchReply();
+
+// Deals from a shuffled deck, so nothing repeats until every reply has been used
+function fetchReply() {
+  if (!deck.length) {
+    deck = [...Array(deckSize).keys()];
+    for (let i = deck.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [deck[i], deck[j]] = [deck[j], deck[i]];
+    }
+  }
+  const id = deck.pop();
+  return fetch(`q/${id}.bin`)
+    .then(response => {
+      if (!response.ok) throw new Error(response.status);
+      return response.arrayBuffer();
+    })
+    .then(buffer => {
+      let x = (id * 7919 + 104729) >>> 0;
+      const bytes = new Uint8Array(buffer).map(byte => {
+        x = (Math.imul(x, 1664525) + 1013904223) >>> 0;
+        return byte ^ (x >>> 24);
+      });
+      return new TextDecoder().decode(bytes).split("|");
+    })
+    .catch(() => ["Nope.", "OK"]);
+}
 
 document.querySelectorAll(".goal:not(.done) input").forEach(box => {
-  box.addEventListener("click", e => {
+  box.addEventListener("click", async e => {
     e.preventDefault(); // only Alex gets to check these off
-    let pick;
-    do { pick = Math.floor(Math.random() * comebacks.length); } while (pick === lastComeback);
-    lastComeback = pick;
     shakeIt(box.closest("label"));
-    showPopup(...comebacks[pick], true);
+    const reply = await nextReply;
+    if (popup.open) return;
+    nextReply = fetchReply();
+    showPopup(...reply, true);
   });
 });
 
