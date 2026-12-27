@@ -1,0 +1,262 @@
+/* Trail map look for the home page. style.css still styles the policy pages. */
+:root {
+  color-scheme: light dark;
+  --ink: light-dark(#12301f, #e6f1e6);
+  --deep: light-dark(#12402b, #a9dfbb);
+  --sky: light-dark(#bfe3c8, #0d2219);
+  --far: light-dark(#93cda4, #173a29);
+  --far-shade: light-dark(#7fbd93, #1b4431);
+  --mid: light-dark(#5fae7b, #1c4a33);
+  --near: light-dark(#2f8354, #1a3f2c);
+  --ground: light-dark(#12402b, #0a1811);
+  --tree: light-dark(#1d5c3a, #0f2b1e);
+  --sun: light-dark(#ffd45c, #f1ead0);
+  --paper: light-dark(#f7efd2, #14261c);
+  --surface: light-dark(#fffaea, #1b3326);
+  --line: light-dark(#c9b98a, #3d5c4a);
+  --path: #f7efd2;
+  --flag: #e4572e;
+  --post: light-dark(#8a5a34, #6d4a2e);
+  --focus: light-dark(#a8341a, #ffd45c);
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html { scroll-behavior: smooth; }
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: Rubik, system-ui, sans-serif;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+a { color: inherit; }
+button { font: inherit; cursor: pointer; }
+:focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; }
+
+h1, h2 {
+  margin: 0;
+  color: var(--deep);
+  font-family: "Rubik Mono One", Rubik, sans-serif;
+  font-weight: 400;
+  line-height: 1.08;
+}
+h2 { font-size: clamp(25px, 4.4vw, 46px); }
+
+.wrap {
+  max-width: 1200px;
+  margin: 0 auto;
+  padding-inline: clamp(16px, 4vw, 48px);
+}
+.lead { margin: 8px 0 24px; font-size: 18px; }
+
+/* Header */
+.hero { position: relative; background: var(--sky); text-align: center; overflow: hidden; }
+.hero nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  align-items: center;
+  gap: 0 24px;
+  padding-block: 12px;
+  font-weight: 700;
+}
+.hero nav a { padding: 10px 0; text-underline-offset: 4px; }
+.hero nav .resume {
+  padding: 9px 20px;
+  border-radius: 999px;
+  background: var(--flag);
+  color: #1f0b04;
+  text-decoration: none;
+}
+.hero nav a:hover { text-decoration-thickness: 3px; }
+.hero nav .resume:hover { background: #ffd45c; }
+.hero h1 { padding: 22px 16px 0; font-size: clamp(25px, 6vw, 76px); }
+.hero p { max-width: 44ch; margin: 14px auto 0; padding-inline: 16px; font-size: 19px; }
+.range { display: block; width: 100%; height: clamp(150px, 24vw, 330px); margin-top: -10px; }
+
+/* Projects */
+#projects { padding-block: 44px 64px; }
+.filter-buttons { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 30px; }
+.filter-buttons button {
+  min-height: 44px;
+  padding: 0 15px;
+  border: 2px solid var(--deep);
+  border-radius: 999px;
+  background: transparent;
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 500;
+}
+.filter-buttons button:hover { background: var(--surface); }
+.filter-buttons button.active { background: var(--deep); color: var(--paper); }
+
+/* Each card is a trail sign on a post */
+.cards {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(260px, 100%), 1fr));
+  gap: 16px 28px;
+}
+.card { position: relative; padding-bottom: 14px; --sign: #93cda4; --sign-ink: #12301f; }
+.card.hidden { display: none; }
+.card::before {
+  content: "";
+  position: absolute;
+  left: 30px;
+  top: 12px;
+  bottom: -16px;
+  width: 12px;
+  border-radius: 0 0 5px 5px;
+  background: var(--post);
+}
+.card.play { --sign: #ee6a42; --sign-ink: #1f0b04; }
+.card.music { --sign: #1f6b43; --sign-ink: #ffffff; }
+.card.plan { --sign: #ffd45c; }
+.card a {
+  position: relative;
+  display: block;
+  height: 100%;
+  padding: 16px 40px 18px 18px;
+  background: var(--sign);
+  color: var(--sign-ink);
+  text-decoration: none;
+  clip-path: polygon(0 0, calc(100% - 26px) 0, 100% 50%, calc(100% - 26px) 100%, 0 100%);
+  transition: transform .2s;
+}
+.card a:hover { transform: translateX(6px); }
+.card a:focus-visible { outline: 3px solid var(--sign-ink); outline-offset: -7px; }
+.card h3 { margin: 0 0 4px; font-size: 19px; line-height: 1.2; }
+.card p { margin: 0; font-size: 15px; line-height: 1.4; }
+
+/* Timeline trail: newest at the summit, oldest in the valley */
+#timeline { position: relative; background: var(--sky); overflow: hidden; }
+#timeline > .wrap { position: relative; padding-block: 52px 90px; }
+#timeline .lead { max-width: 52ch; }
+.hill { position: absolute; left: 0; right: 0; bottom: 0; background: var(--c); }
+.hill svg { overflow: visible; position: absolute; left: 0; bottom: calc(100% - 1px); width: 100%; height: clamp(50px, 9vw, 120px); fill: var(--c); }
+.trees { position: absolute; width: 90px; height: 74px; fill: var(--tree); }
+@media (max-width: 760px) { .trees { display: none; } }
+
+.trail { position: relative; list-style: none; margin: 0; padding: 0; }
+.route { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; pointer-events: none; }
+.route path {
+  fill: none;
+  stroke: var(--path);
+  stroke-width: 11;
+  stroke-linecap: round;
+  stroke-dasharray: 1 22;
+}
+.trail > li { position: relative; display: grid; grid-template-columns: 1fr 150px 1fr; margin-bottom: 34px; }
+.marker { position: relative; grid-column: 2; grid-row: 1; width: 46px; height: 58px; justify-self: center; margin-top: 8px; }
+.marker svg { display: block; width: 100%; height: 100%; overflow: visible; }
+.marker path { fill: #2f8354; stroke: #12301f; stroke-width: 3; }
+.trail > li:first-child .marker path { fill: #ffd45c; }
+.trail > li:nth-child(odd) .marker { left: -34px; }
+.trail > li:nth-child(even) .marker { left: 34px; }
+.trail > li:nth-child(odd) details { grid-column: 1; }
+.trail > li:nth-child(even) details { grid-column: 3; }
+.trail details { grid-row: 1; align-self: start; border-radius: 12px; background: var(--surface); box-shadow: 0 5px 0 rgb(10 24 17 / .35); }
+.trail summary {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) 44px;
+  gap: 2px 12px;
+  align-items: center;
+  padding: 16px 14px 16px 20px;
+  border-radius: 12px;
+  cursor: pointer;
+  list-style: none;
+}
+.trail summary::-webkit-details-marker { display: none; }
+.years { display: block; font-size: 15px; }
+.role { display: block; font-size: 20px; font-weight: 700; line-height: 1.2; color: var(--deep); }
+.org { display: block; margin-top: 3px; }
+.arrow { width: 44px; height: 44px; padding: 11px; border-radius: 50%; background: #ffd45c; transition: transform .2s; }
+.arrow path { fill: none; stroke: #12301f; stroke-width: 3.5; stroke-linecap: round; stroke-linejoin: round; }
+.trail summary:hover .arrow { background: #ee6a42; }
+.trail details[open] .arrow { transform: rotate(180deg); }
+.trail details ul { margin: 0; padding: 0 22px 20px 38px; }
+.trail details li { margin-bottom: 8px; }
+.trail details .skills { list-style: none; margin: 14px 0 0 -18px; font-weight: 500; }
+.trailhead { position: relative; margin: 26px 0 0; text-align: center; font-weight: 700; color: #f7efd2; }
+
+@media (max-width: 860px) {
+  .trail > li { grid-template-columns: 62px minmax(0, 1fr); margin-bottom: 26px; }
+  .marker { grid-column: 1; width: 38px; height: 48px; justify-self: start; margin-top: 14px; }
+  .trail > li:nth-child(odd) .marker { left: -4px; }
+  .trail > li:nth-child(even) .marker { left: 12px; }
+  .trail > li:nth-child(odd) details, .trail > li:nth-child(even) details { grid-column: 2; }
+  .route path { stroke-width: 8; stroke-dasharray: 1 16; }
+  .role { font-size: 18px; }
+}
+
+/* Goals map */
+#goals { padding-block: 60px 72px; }
+.map {
+  position: relative;
+  height: 600px;
+  border: 3px solid var(--deep);
+  border-radius: 16px;
+  background: light-dark(#a9d8d0, #12323a);
+  overflow: hidden;
+}
+.map > svg.land { position: absolute; inset: 0; width: 100%; height: 100%; }
+.map .land .shore { fill: light-dark(#f2dfa6, #4b5c3c); }
+.map .land .grass { fill: light-dark(#93cda4, #1f5238); }
+.map .land .hills { fill: light-dark(#5fae7b, #2b6a49); }
+.map .route path { stroke: var(--deep); stroke-width: 6; stroke-dasharray: 12 13; }
+.map ol { position: absolute; inset: 0; margin: 0; padding: 0; list-style: none; }
+.goal { position: absolute; left: var(--x); top: var(--y); transform: translate(-50%, -50%); width: 200px; }
+.goal label {
+  display: flex;
+  gap: 11px;
+  align-items: center;
+  min-height: 56px;
+  padding: 10px 13px;
+  border-radius: 12px;
+  background: var(--surface);
+  box-shadow: 0 4px 0 rgb(10 24 17 / .35);
+  font-weight: 500;
+  line-height: 1.22;
+  cursor: pointer;
+}
+.goal.done label { background: #1f6b43; color: #fff; cursor: default; }
+.goal input { appearance: none; flex: none; width: 28px; height: 28px; margin: 0; border: 3px solid var(--deep); border-radius: 7px; cursor: inherit; }
+.goal input:checked { border-color: #ffd45c; background: #ffd45c url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 20 20'%3E%3Cpath d='M4 10.500l4 4 8-9' fill='none' stroke='%2312301f' stroke-width='3.500' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center / 20px no-repeat; }
+@media (max-width: 860px) {
+  .map { height: 860px; }
+  .goal { left: var(--mx); top: var(--my); width: 184px; }
+}
+
+/* Popups */
+dialog {
+  max-width: min(360px, calc(100vw - 32px));
+  padding: 28px 30px;
+  border: 3px solid var(--deep);
+  border-radius: 16px;
+  background: var(--surface);
+  color: var(--ink);
+  text-align: center;
+}
+dialog::backdrop { background: rgb(10 24 17 / .45); }
+dialog p { margin: 0 0 20px; font-size: 20px; font-weight: 500; line-height: 1.35; }
+dialog button { min-height: 44px; padding: 0 24px; border: 0; border-radius: 999px; background: #ffd45c; color: #12301f; font-weight: 700; }
+.shake { animation: shake .45s; }
+@keyframes shake {
+  20%, 60% { translate: -7px 0; rotate: -1.5deg; }
+  40%, 80% { translate: 7px 0; rotate: 1.5deg; }
+}
+
+/* Footer */
+footer { background: light-dark(#12402b, #0a1811); color: #f7efd2; }
+footer .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 12px 40px; padding-block: 30px; }
+footer p { margin: 0; }
+footer a { display: inline-block; padding: 8px 0; }
+footer .links { display: flex; flex-wrap: wrap; gap: 0 20px; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  *, *::before, *::after { transition: none !important; animation: none !important; }
+}

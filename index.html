@@ -3,34 +3,40 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Alex McVay's Portfolio</title>
-    <link rel="stylesheet" type="text/css" href="style.css?v=34b607bb">
     <meta name="description" content="Projects, skills and career timeline of Alex McVay, full stack software engineer.">
-    <script src="script.js?v=ddc75738" defer></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Rubik+Mono+One&family=Rubik:wght@400;500;700&display=swap">
+    <link rel="stylesheet" type="text/css" href="home.css?v=c793bfcc">
+    <script src="script.js?v=8639f5f6" defer></script>
     <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-8521222198389355"
      crossorigin="anonymous"></script>
 </head>
 <body>
-    <header>
-        <h1>Hello! I'm Alex McVay 👋</h1>
-        <!-- <h2 color="white"> I am a Front-End Developer</h2> TODO: add typeing effect -->
-        <!-- <button id="theme-toggle" onclick="toggleTheme()">Toggle Theme</button> TODO: add dark mode -->
-        <nav class="main-nav">
-            <ul>
-                <li><a href="#projects">Projects</a></li>
-                <li><a href="#timeline">Timeline</a></li>
-                <li><a href="resume.pdf" target="_blank" rel="noopener">Resume</a></li>
-                <li><a href="https://alexmcvay.icu/Resume-maker/" target="_blank" rel="noopener">Tailored Resume</a></li>
-                <li><a href="https://github.com/AlexMcVay" target="_blank" rel="noopener">GitHub</a></li>
-                <li><a href="https://www.linkedin.com/in/alexandra-mcvay/" target="_blank" rel="noopener">LinkedIn</a></li>
-                <li><a href="https://stackoverflow.com/users/23408307/alex-mcvay" target="_blank" rel="noopener">Stack Overflow</a></li>
-                <li><a href="https://www.kaggle.com/alexmcvay" target="_blank" rel="noopener">Kaggle</a></li>
-                <li><a href="https://www.hackerrank.com/alexmcvay" target="_blank" rel="noopener">HackerRank</a></li>
-              </ul>
+    <header class="hero">
+        <nav class="wrap" aria-label="Main">
+            <a href="#projects">Projects</a>
+            <a href="#timeline">Timeline</a>
+            <a href="#goals">Goals</a>
+            <a class="resume" href="https://alexmcvay.icu/Resume-maker/" target="_blank" rel="noopener">Resume</a>
+            <a href="https://github.com/AlexMcVay" target="_blank" rel="noopener">GitHub</a>
+            <a href="https://www.linkedin.com/in/alexandra-mcvay/" target="_blank" rel="noopener">LinkedIn</a>
         </nav>
+        <h1>Hello!<br>I'm Alex McVay</h1>
+        <p>From aircraft maintenance to Oracle databases, with a lot of side trails.</p>
+        <svg class="range" viewBox="0 0 1280 330" preserveAspectRatio="xMidYMax slice" aria-hidden="true">
+            <circle cx="1000" cy="96" r="58" fill="var(--sun)"/>
+            <path d="M-600 330V190L-440 90-260 200-120 110 0 200 150 90 270 175 430 40 600 200 760 80 930 205 1100 105 1280 220 1420 100 1600 210 1760 120 1900 200V330z" fill="var(--far)"/>
+            <path d="M430 40 600 200 520 208 470 124zM760 80 930 205 850 212 800 146zM150 90 270 175 210 180zM1100 105 1280 220 1180 214z" fill="var(--far-shade)"/>
+            <path d="M-600 270q150-60 300 0t300 0 330-10 350-30 330 10 270-30 300 20 320 0V330H-600z" fill="var(--mid)"/>
+            <path d="M-600 310q300-50 600-10t440-10 440 0 400-30 620 30V330H-600z" fill="var(--near)"/>
+        </svg>
     </header>
-      
-    <section id="projects">
-        <h2>Projects and Skills</h2>
+
+    <main>
+    <section id="projects" class="wrap">
+        <h2>Projects</h2>
+        <p class="lead">Pick a language or skill to see where I've used it.</p>
         <div class="filter-buttons">
             <button data-tag="all">All</button> <!-- All projects button DO NOT DELETE -->
             <button data-tag="design">Design</button> <!-- Design projects button -->
@@ -54,7 +60,7 @@
             <button data-tag="nlp">NLP</button>
 
           </div>
-          
+
           <div class="cards">
             <!-- lookbook/ is rebuilt twice a day by .github/workflows/lookbook.yml -->
             <div class="card" data-tags="python javascript html5 css3 web UI/UX design scripting mobile">
@@ -72,31 +78,31 @@
               <div class="card" data-tags="ai machine-learning nlp python api scripting web">
                 <a href="https://huggingface.co/spaces/adsafassf/Charlemagne" target="_blank" rel="noopener noreferrer">
                     <h3>Charlemagne AI</h3>
-                    <p>A specialized AI model deployment utilizing Hugging Face Spaces for interactive inference and natural language processing.</p>
+                    <p>A novelist's workbench on Hugging Face Spaces. Plan characters, story beats, scenes and chapters with AI suggestions.</p>
                 </a>
             </div>
-            <div class="card" data-tags="design UI/UX css3 html5 JavaScript web">
+            <div class="card plan" data-tags="design UI/UX css3 html5 JavaScript web">
               <a href="https://alexmcvay.icu/Calendar-app/" target="_blank" rel="noopener noreferrer">
                 <h3>Task Calendar</h3>
                 <p>A Calendar that will automatically schedule your tasks for you.</p>
               </a>
             </div>
-            <div class="card" data-tags="design css3 html5 javascript scripting web UI/UX markdown mobile python">
+            <div class="card play" data-tags="design css3 html5 javascript scripting web UI/UX markdown mobile python">
               <a href="https://alexmcvay.icu/DragonFighter.github.io/" target="_blank" rel="noopener noreferrer">
                 <h3>DragonFighter RPG</h3>
                 <p>A text-based monster fighting role-playing game.</p>
               </a>
             </div>
             <div class="card" data-tags="design css3 html5 JavaScript scripting web UI/UX markdown mobile python">
-              <a href="#" onclick="portfolioGag(event)">
+              <a href="#projects" id="portfolio-card">
                 <h3>Portfolio</h3>
                 <p>This portfolio website.</p>
               </a>
             </div>
-            <div class="card" data-tags="UI/UX design css3 html5 JavaScript web react python">
-              <a href="https://studentcalendar.netlify.app/" target="_blank" rel="noopener noreferrer">
+            <div class="card plan" data-tags="UI/UX design css3 html5 JavaScript web react python">
+              <a href="https://alexmcvay.icu/projects/studentcalendar/" target="_blank" rel="noopener noreferrer">
                 <h3>Student Calendar</h3>
-                <p>A student calendar app.</p>
+                <p>A student planner with a class calendar, a to-do list and notes.</p>
               </a>
             </div>
             <div class="card" data-tags="UI/UX design css3 html5 JavaScript web mobile python">
@@ -111,39 +117,39 @@
                 <p>SQL schema design and data modeling for an UBER-style database.</p>
               </a>
             </div>
-            <div class="card" data-tags="UI/UX design css3 html5 javascript web mobile python">
+            <div class="card play" data-tags="UI/UX design css3 html5 javascript web mobile python">
               <a href="https://alexmcvay.icu/projects/tictactoe/" target="_blank" rel="noopener noreferrer">
                 <h3>Tic Tac Toe</h3>
                 <p>A game of Tic Tac Toe — play vs AI or a friend.</p>
               </a>
             </div>
-            <div class="card" data-tags="UI/UX design css3 html5 javascript frontend web SQL Database API c Dart python kaggle">
+            <div class="card plan" data-tags="UI/UX design css3 html5 javascript frontend web SQL Database API c Dart python kaggle">
               <a href="https://alexmcvay.icu/VaOverseasSchools/" target="_blank" rel="noopener noreferrer">
                 <h3> Overseas VA Schools</h3>
                 <p> A website for overseas VA  approved schools</p>
               </a>
             </div>
-              <div class="card" data-tags=" python UI/UX design css3 html5 JavaScript web mobile">
+              <div class="card plan" data-tags=" python UI/UX design css3 html5 JavaScript web mobile">
                 <a href="https://alexmcvay.icu/Van-Packer/" target="_blank" rel="noopener noreferrer">
                   <h3>Van Packer</h3>
                   <p>A tool to help you plan and pack your van or container for travel or moving.</p>
                 </a>
               </div>
-            <div class="card" data-tags="UI/UX design css3 html5 javascript frontend web SQL Database API c Dart python">
+            <div class="card play" data-tags="UI/UX design css3 html5 javascript frontend web SQL Database API c Dart python">
               <a href="https://alexmcvay.icu/projects/cryptogram/" target="_blank" rel="noopener noreferrer">
                 <h3>Cryptogram</h3>
                 <p>An endless cryptogram game with famous quotes.</p>
               </a>
             </div>
           
-            <div class="card" data-tags="UI/UX design css3 html5 javascript web">
+            <div class="card music" data-tags="UI/UX design css3 html5 javascript web">
               <a href="https://alexmcvay.icu/projects/songwriting.html" target="_blank" rel="noopener noreferrer">
                 <h3>Songwriter's Workstation</h3>
                 <p>A lead sheet tool for composing songs with chord-over-lyric notation, melody staff, and PDF export.</p>
               </a>
             </div>
             <!-- Hidden: this link returns 404 while the customkareoketrainer repo is private. Restore the card once it is published.
-            <div class="card" data-tags="UI/UX design css3 html5 JavaScript web python">
+            <div class="card music" data-tags="UI/UX design css3 html5 JavaScript web python">
               <a href="https://alexmcvay.icu/customkareoketrainer/" target="_blank" rel="noopener noreferrer">
                 <h3>Karaoke Pitch Trainer</h3>
                 <p>Record vocals over a backing track with real-time pitch feedback, a scrolling melody guide, and WAV/MP3/MIDI export.</p>
@@ -151,7 +157,7 @@
             </div>
             -->
             <!-- Built from the private AlexMcVay/perfectpitch repo; projects/perfectpitch/ is generated by its deploy workflow. -->
-            <div class="card" data-tags="UI/UX design css3 html5 javascript react web mobile API python">
+            <div class="card music" data-tags="UI/UX design css3 html5 javascript react web mobile API python">
               <a href="https://alexmcvay.icu/projects/perfectpitch/" target="_blank" rel="noopener noreferrer">
                 <h3>Perfect Practice</h3>
                 <p>Import a song and practice it with real-time pitch feedback, a scrolling note highway, scoring, and sheet music export.</p>
@@ -159,12 +165,25 @@
             </div>
         </div>
     </section>
+
     <section id="timeline">
-        <h2>Timeline</h2>
-<ol class="timeline">
+        <div class="hill" style="top:17%;--c:var(--far)"><svg viewBox="0 0 1280 100" preserveAspectRatio="none"><path d="M0 60Q160 0 330 40T680 30 1000 44 1280 10V100H0z"/></svg></div>
+        <div class="hill" style="top:38%;--c:var(--mid)"><svg viewBox="0 0 1280 100" preserveAspectRatio="none"><path d="M0 50q220-60 440 0t440-20 400-20V100H0z"/></svg></div>
+        <div class="hill" style="top:62%;--c:var(--near)"><svg viewBox="0 0 1280 100" preserveAspectRatio="none"><path d="M0 20q200 70 420 20t460 10 400-30V100H0z"/></svg></div>
+        <div class="hill" style="top:88%;--c:var(--ground)"><svg viewBox="0 0 1280 100" preserveAspectRatio="none"><path d="M0 60q260-70 560-10t720-40V100H0z"/></svg></div>
+        <svg class="trees" style="right:14%;top:20%" viewBox="0 0 90 74" aria-hidden="true"><path d="M2 74l20-50 20 50zM12 46l10-32 10 32zM44 74l22-60 22 60zM55 40l11-36 11 36z"/></svg>
+        <svg class="trees" style="right:30%;top:34%" viewBox="0 0 90 74" aria-hidden="true"><path d="M2 74l20-50 20 50zM12 46l10-32 10 32zM44 74l22-60 22 60zM55 40l11-36 11 36z"/></svg>
+        <svg class="trees" style="left:12%;top:48%" viewBox="0 0 90 74" aria-hidden="true"><path d="M2 74l20-50 20 50zM12 46l10-32 10 32zM44 74l22-60 22 60zM55 40l11-36 11 36z"/></svg>
+        <svg class="trees" style="right:8%;top:61%" viewBox="0 0 90 74" aria-hidden="true"><path d="M2 74l20-50 20 50zM12 46l10-32 10 32zM44 74l22-60 22 60zM55 40l11-36 11 36z"/></svg>
+        <svg class="trees" style="left:9%;top:91%" viewBox="0 0 90 74" aria-hidden="true"><path d="M2 74l20-50 20 50zM12 46l10-32 10 32zM44 74l22-60 22 60zM55 40l11-36 11 36z"/></svg>
+        <div class="wrap">
+        <h2>The trail so far</h2>
+        <p class="lead">It starts at the summit, where I am now, and winds back down to where I began. Tap an arrow for the details.</p>
+        <ol class="trail">
             <li>
+                <span class="marker" aria-hidden="true"><svg viewBox="0 0 48 60"><path d="M24 58C15 38 2 32 2 20a22 18 0 0 1 44 0c0 12-13 18-22 38z"/><circle cx="24" cy="21" r="9" fill="#f7efd2"/></svg></span>
                 <details open>
-                    <summary><span class="years">2026–Present</span><span>Junior Oracle Database Developer, Sirene Solutions, LLC</span></summary>
+                    <summary><span><span class="years">2026–Present</span><span class="role">Junior Oracle Database Developer</span><span class="org">Sirene Solutions, LLC</span></span><svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary>
                     <ul>
                         <li>Develop and support Oracle databases as a federal contractor, working remotely</li>
                         <li>Write SQL and tune queries for performance</li>
@@ -176,8 +195,9 @@
                 </details>
             </li>
             <li>
+                <span class="marker" aria-hidden="true"><svg viewBox="0 0 48 60"><path d="M24 58C15 38 2 32 2 20a22 18 0 0 1 44 0c0 12-13 18-22 38z"/><circle cx="24" cy="21" r="9" fill="#f7efd2"/></svg></span>
                 <details>
-                    <summary><span class="years">2025–2026</span><span>Full Stack Software Developer, Sapphire Media</span></summary>
+                    <summary><span><span class="years">2025–2026</span><span class="role">Full Stack Software Developer</span><span class="org">Sapphire Media</span></span><svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary>
                     <ul>
                         <li>Engineered backend API endpoints for Stripe billing integrations, including user creation, payment method attachment, and automated charge processing for Enterprise and Brick &amp; Mortar clients</li>
                         <li>Built a workflow to merge multiple package tables into a single packages_merged database table, improving data consistency and query efficiency</li>
@@ -186,8 +206,9 @@
                 </details>
             </li>
             <li>
+                <span class="marker" aria-hidden="true"><svg viewBox="0 0 48 60"><path d="M24 58C15 38 2 32 2 20a22 18 0 0 1 44 0c0 12-13 18-22 38z"/><circle cx="24" cy="21" r="9" fill="#f7efd2"/></svg></span>
                 <details>
-                    <summary><span class="years">2022–2025</span><span>Bachelor of Science in Computer Science and Information Systems, Villanova University</span></summary>
+                    <summary><span><span class="years">2022–2025</span><span class="role">Bachelor of Science in Computer Science and Information Systems</span><span class="org">Villanova University</span></span><svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary>
                     <ul>
                         <li>Graduated 2025</li>
                         <li>Relevant coursework: Algorithms, Cybersecurity, Software Development, Data Structures, Cloud Computing, and Database Management</li>
@@ -200,8 +221,9 @@
                 </details>
             </li>
             <li>
+                <span class="marker" aria-hidden="true"><svg viewBox="0 0 48 60"><path d="M24 58C15 38 2 32 2 20a22 18 0 0 1 44 0c0 12-13 18-22 38z"/><circle cx="24" cy="21" r="9" fill="#f7efd2"/></svg></span>
                 <details>
-                    <summary><span class="years">2023–2024</span><span>Software &amp; Data Engineering Intern, Naval Surface Warfare Center (NSWC)</span></summary>
+                    <summary><span><span class="years">2023–2024</span><span class="role">Software &amp; Data Engineering Intern</span><span class="org">Naval Surface Warfare Center (NSWC)</span></span><svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary>
                     <ul>
                         <li>Wrote and optimized 50+ complex SQL and T-SQL queries to manage large-scale simulation datasets (100K+ records), improving query performance by 40%</li>
                         <li>Built automated data validation checks that reduced data inconsistencies by 35% across war game simulation databases</li>
@@ -210,8 +232,9 @@
                 </details>
             </li>
             <li>
+                <span class="marker" aria-hidden="true"><svg viewBox="0 0 48 60"><path d="M24 58C15 38 2 32 2 20a22 18 0 0 1 44 0c0 12-13 18-22 38z"/><circle cx="24" cy="21" r="9" fill="#f7efd2"/></svg></span>
                 <details>
-                    <summary><span class="years">2020–2021</span><span>Purchasing Department Assistant / Financial Assistant, City of Fort Walton Beach</span></summary>
+                    <summary><span><span class="years">2020–2021</span><span class="role">Purchasing Department Assistant / Financial Assistant</span><span class="org">City of Fort Walton Beach</span></span><svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary>
                     <ul>
                         <li>Created a warehouse inventory database system using SQL, Python, VBA, and advanced Microsoft macros to assess inventory usability, anticipate needs, and purge obsolete products</li>
                         <li>Developed Python and SQL automation scripts to collect and enter data for financial spreadsheets, decreasing manual labor by 50 hours per month</li>
@@ -221,8 +244,9 @@
                 </details>
             </li>
             <li>
+                <span class="marker" aria-hidden="true"><svg viewBox="0 0 48 60"><path d="M24 58C15 38 2 32 2 20a22 18 0 0 1 44 0c0 12-13 18-22 38z"/><circle cx="24" cy="21" r="9" fill="#f7efd2"/></svg></span>
                 <details>
-                    <summary><span class="years">2016–2020</span><span>Inventory Accounting Manager &amp; Egress Technician, E-4 Senior Airman, United States Air Force</span></summary>
+                    <summary><span><span class="years">2016–2020</span><span class="role">Inventory Accounting Manager &amp; Egress Technician, E-4 Senior Airman</span><span class="org">United States Air Force</span></span><svg class="arrow" viewBox="0 0 22 22" aria-hidden="true"><path d="M4 8l7 7 7-7"/></svg></summary>
                     <ul>
                         <li>Designed and implemented an inventory tracking database system using SQL with distributed storage, indexing, and query optimization—now utilized internationally—improving tracking accuracy by 30%</li>
                         <li>Built a predictive inventory model using SQL to automate parts ordering, reducing downtime and manual errors</li>
@@ -232,78 +256,57 @@
                 </details>
             </li>
         </ol>
+        <p class="trailhead">Trailhead, 2016</p>
+        </div>
     </section>
 
-   <!-- TODO: #32 Add goals section
-    <section id="goals">
-        <h2>Goals</h2>
-        <ul>
-          <li><input type="checkbox" id="done" onclick=""><label>Create the PEB inventory system for the Egress shops on the F-35 Program in the US Air Force</label></button></li>
-          <li><input type="checkbox" id="impossible" onclick=""><label>Graduate with a Bachelor of Science in Inofrmation Technology and Computer Science</label></button></li>
-          <li><input type="checkbox" id="impossible" onclick=""><label for=""></label></input></li>
-        </ul>
-    </section>-->
-
+    <!-- To finish a goal: add "done" to its class and "checked disabled" to its checkbox.
+         --x/--y place it on wide screens, --mx/--my on phones. -->
+    <section id="goals" class="wrap">
+        <h2>Where I'm headed</h2>
+        <p class="lead">My goals, mapped. The green ones are done.</p>
+        <div class="map">
+            <svg class="land" viewBox="0 0 1200 600" preserveAspectRatio="none" aria-hidden="true">
+                <path class="shore" d="M-10 60Q120-30 330 20T690 30q90 70 20 190t40 200Q700 560 500 575T120 590L-10 610z"/>
+                <path class="grass" d="M-10 90Q130 5 330 45t330 15q70 70 5 170t45 180Q650 530 490 548T120 560L-10 580z"/>
+                <path class="shore" d="M850 90q90-70 220-40t130 20V330q-90 30-190 5T850 250q-60-80 0-160z"/>
+                <path class="grass" d="M875 105q90-55 190-30t145 20V305q-90 25-185 0T880 235q-45-65-5-130z"/>
+                <path class="shore" d="M790 480q80-60 200-30t120 80-120 70H800q-90-50-10-120z"/>
+                <path class="grass" d="M810 492q75-45 175-22t100 62-100 48H815q-70-40-5-88z"/>
+                <path class="hills" d="M225 330l45-75 45 75zM290 330l32-52 32 52zM560 330l38-64 38 64zM60 420l36-60 36 60zM960 260l40-66 40 66zM1025 260l28-46 28 46z"/>
+            </svg>
+            <ol>
+                <li class="goal done" style="--x:14%;--y:76%;--mx:32%;--my:90%"><label><input type="checkbox" checked disabled><span>Build an inventory system for the Air Force</span></label></li>
+                <li class="goal done" style="--x:31%;--y:46%;--mx:66%;--my:76%"><label><input type="checkbox" checked disabled><span>Graduate from Villanova</span></label></li>
+                <li class="goal done" style="--x:17%;--y:17%;--mx:33%;--my:62%"><label><input type="checkbox" checked disabled><span>Become a database developer</span></label></li>
+                <li class="goal done" style="--x:46%;--y:20%;--mx:67%;--my:48%"><label><input type="checkbox" checked disabled><span>Launch a site that updates itself</span></label></li>
+                <li class="goal" style="--x:57%;--y:62%;--mx:32%;--my:34%"><label><input type="checkbox"><span>Release an original song</span></label></li>
+                <li class="goal" style="--x:78%;--y:82%;--mx:68%;--my:21%"><label><input type="checkbox"><span>Sail somewhere I've never been</span></label></li>
+                <li class="goal" style="--x:84%;--y:30%;--mx:34%;--my:8%"><label><input type="checkbox"><span>Learn Portuguese, Greek and Russian</span></label></li>
+            </ol>
+        </div>
+    </section>
+    </main>
 
     <footer>
-       <p> Contact me at <a href="mailto:alya.mcvay@gmail.com">alya.mcvay@gmail.com</a></p>
-        <p> This website was made by Alex McVay. If you like it star it on <a href="https://github.com/AlexMcVay">GitHub</a></p>
-        <small><a href="privacy-policy.html">Privacy Policy</a> | <a href="terms-of-service.html">Terms of Service</a></small>
+        <div class="wrap">
+            <div>
+                <p>Contact me at <a href="mailto:alya.mcvay@gmail.com">alya.mcvay@gmail.com</a></p>
+                <p>This website was made by Alex McVay. If you like it, star it on <a href="https://github.com/AlexMcVay">GitHub</a>.</p>
+            </div>
+            <div class="links">
+                <a href="https://stackoverflow.com/users/23408307/alex-mcvay" target="_blank" rel="noopener">Stack Overflow</a>
+                <a href="https://www.kaggle.com/alexmcvay" target="_blank" rel="noopener">Kaggle</a>
+                <a href="https://www.hackerrank.com/alexmcvay" target="_blank" rel="noopener">HackerRank</a>
+                <a href="privacy-policy.html">Privacy Policy</a>
+                <a href="terms-of-service.html">Terms of Service</a>
+            </div>
+        </div>
     </footer>
 
-
-
-
-<!-- Portfolio gag popup -->
-<div id="portfolio-popup" style="
-  display:none;
-  position:fixed;
-  inset:0;
-  background:rgba(0,0,0,0.45);
-  z-index:9999;
-  align-items:center;
-  justify-content:center;
-" onclick="this.style.display='none'">
-  <div style="
-    background:#fff;
-    color:#1a1a1a;
-    border-radius:12px;
-    padding:32px 40px;
-    max-width:340px;
-    text-align:center;
-    box-shadow:0 8px 32px rgba(0,0,0,0.25);
-    position:relative;
-    animation:popIn 0.25s cubic-bezier(.34,1.56,.64,1);
-  " onclick="event.stopPropagation()">
-    <div style="font-size:2.4rem;margin-bottom:10px">👀</div>
-    <h3 style="margin-bottom:8px;font-size:1.2rem">Psst…</h3>
-    <p style="color:#555;line-height:1.5">You're already here!<br>This <em>is</em> the portfolio.</p>
-    <button onclick="document.getElementById('portfolio-popup').style.display='none'" style="
-      margin-top:20px;
-      padding:8px 24px;
-      background:#1a1a1a;
-      color:#fff;
-      border:none;
-      border-radius:6px;
-      cursor:pointer;
-      font-size:0.9rem;
-    ">Oh right, carry on 😄</button>
-  </div>
-</div>
-
-<style>
-@keyframes popIn {
-  from { transform: scale(0.7); opacity: 0; }
-  to   { transform: scale(1);   opacity: 1; }
-}
-</style>
-
-<script>
-function portfolioGag(e) {
-  e.preventDefault();
-  const popup = document.getElementById('portfolio-popup');
-  popup.style.display = 'flex';
-}
-</script>
+    <dialog id="popup" aria-labelledby="popup-text">
+        <p id="popup-text"></p>
+        <form method="dialog"><button></button></form>
+    </dialog>
 </body>
 </html>
